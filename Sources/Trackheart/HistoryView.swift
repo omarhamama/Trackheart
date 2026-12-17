@@ -3,51 +3,58 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct HistoryView: View {
-    let history: HistoryStore
+    let model: HeartModel
     @Environment(\.dismiss) private var dismiss
     @State private var selection: Set<Reading.ID> = []
+    @State private var personDialog: PersonDialog?
     @State private var export: CSVFile?
     @State private var isExporting = false
     @State private var isConfirmingDeletion = false
 
     var body: some View {
+        let store = model.history
+        let person = store.history.current
+        let readings = store.history.readings(for: person.id)
         VStack(alignment: .leading, spacing: 16) {
-            SavingToggle(history: history)
-            ReadingList(history: history, selection: $selection)
+            PersonMenu(model: model, dialog: $personDialog)
+            SavingToggle(store: store)
+            ReadingList(store: store, readings: readings, isSaving: person.isSaving, selection: $selection)
             HStack {
                 Button("Delete All…", role: .destructive) { isConfirmingDeletion = true }
-                    .disabled(history.readings.isEmpty)
+                    .disabled(readings.isEmpty)
                 Spacer()
-                Button("Export…") {
-                    export = CSVFile(text: history.readings.csv())
+                ExportButton(history: store.history) { file in
+                    export = file
                     isExporting = true
                 }
-                .disabled(history.readings.isEmpty)
                 Button("Done") { dismiss() }
                     .keyboardShortcut(.defaultAction)
             }
         }
         .padding(20)
-        .frame(width: 480, height: 400)
+        .frame(width: 480, height: 430)
+        .onChange(of: person.id) { selection = [] }
         .fileExporter(
             isPresented: $isExporting, document: export, contentType: .commaSeparatedText,
-            defaultFilename: "Trackheart"
+            defaultFilename: export?.name
         ) { result in
-            if case .failure(let error) = result { history.failure = error.localizedDescription }
+            if case .failure(let error) = result { store.failure = error.localizedDescription }
         }
-        .confirmationDialog("Delete all saved readings?", isPresented: $isConfirmingDeletion) {
-            Button("Delete All", role: .destructive) { history.deleteAll() }
+        .confirmationDialog("Delete all readings for \(person.name)?", isPresented: $isConfirmingDeletion) {
+            Button("Delete All", role: .destructive) { store.update { $0.deleteAllReadings(for: person.id) } }
         } message: {
             Text("This can't be undone.")
         }
-        .historyAlert(history)
+        .personDialogs($personDialog, model: model)
+        .historyAlert(store)
     }
 }
 
 private struct SavingToggle: View {
-    @Bindable var history: HistoryStore
+    let store: HistoryStore
 
     var body: some View {
+        let person = store.history.current
         HStack {
             VStack(alignment: .leading) {
                 Text("Save my readings")
@@ -57,31 +64,63 @@ private struct SavingToggle: View {
             }
             .accessibilityHidden(true)
             Spacer()
-            Toggle("Save my readings", isOn: $history.isSaving)
+            Toggle("Save my readings", isOn: Binding(
+                get: { person.isSaving },
+                set: { isOn in store.update { $0.setSaving(isOn, for: person.id) } }))
                 .toggleStyle(.switch)
                 .labelsHidden()
         }
     }
 }
 
+/// Exports right away with one person, and asks whose readings with more.
+private struct ExportButton: View {
+    let history: History
+    let export: (CSVFile) -> Void
+
+    var body: some View {
+        let person = history.current
+        if history.people.count == 1 {
+            Button("Export…") { exportEveryone() }
+                .disabled(!history.hasReadings)
+        } else {
+            Menu("Export…") {
+                Button("Only \(person.name)") {
+                    export(CSVFile(name: "Trackheart \(person.name)", text: history.csv(for: person.id)))
+                }
+                .disabled(history.readings(for: person.id).isEmpty)
+                Button("Everyone") { exportEveryone() }
+            }
+            .fixedSize()
+            .disabled(!history.hasReadings)
+        }
+    }
+
+    private func exportEveryone() {
+        export(CSVFile(name: "Trackheart", text: history.csv()))
+    }
+}
+
 private struct ReadingList: View {
-    let history: HistoryStore
+    let store: HistoryStore
+    let readings: [Reading]
+    let isSaving: Bool
     @Binding var selection: Set<Reading.ID>
 
     var body: some View {
-        List(history.readings, selection: $selection) { reading in
+        List(readings, selection: $selection) { reading in
             ReadingRow(date: reading.date, bpm: Int(reading.bpm.rounded()), duration: reading.duration)
         }
         .listStyle(.bordered)
         .contextMenu(forSelectionType: Reading.ID.self) { ids in
-            Button("Delete", role: .destructive) { history.delete(ids) }
+            Button("Delete", role: .destructive) { store.update { $0.deleteReadings(ids) } }
         }
-        .onDeleteCommand { history.delete(selection) }
+        .onDeleteCommand { store.update { $0.deleteReadings(selection) } }
         .overlay {
-            if history.readings.isEmpty {
+            if readings.isEmpty {
                 ContentUnavailableView(
                     "No saved readings", systemImage: "heart.text.clipboard",
-                    description: history.isSaving
+                    description: isSaving
                         ? Text("Your next reading will appear here.")
                         : Text("Turn on saving, then take a reading."))
             }
@@ -117,9 +156,11 @@ extension FormatStyle where Self == Duration.UnitsFormatStyle {
 
 private struct CSVFile: FileDocument {
     static let readableContentTypes = [UTType.commaSeparatedText]
+    let name: String
     let text: String
 
-    init(text: String) {
+    init(name: String, text: String) {
+        self.name = name.replacing("/", with: "-")
         self.text = text
     }
 
@@ -129,7 +170,8 @@ private struct CSVFile: FileDocument {
     }
 
     func fileWrapper(configuration: WriteConfiguration) -> FileWrapper {
-        FileWrapper(regularFileWithContents: Data(text.utf8))
+        // Without the byte order mark, Excel garbles names in Arabic and other scripts.
+        FileWrapper(regularFileWithContents: Data("\u{FEFF}\(text)".utf8))
     }
 }
 

@@ -92,8 +92,35 @@ final class HeartModel {
     private func save(_ reading: Reading?) {
         // A replay is not the user's pulse now, so it stays out of their own history.
         guard let reading, !isReplay || options.history != nil else { return }
-        history.add(reading)
+        history.update { $0.add(reading) }
     }
+
+    // MARK: - People
+
+    func switchPerson(to id: Person.ID) {
+        guard id != history.history.currentID else { return }
+        changePerson { $0.select(id) }
+    }
+
+    func addPerson(named name: String) {
+        changePerson { $0.addPerson(named: name) }
+    }
+
+    func deletePerson(_ id: Person.ID) {
+        changePerson { $0.deletePerson(id) }
+    }
+
+    /// Ends the reading in progress under the old name and starts afresh, so that one person's heart
+    /// rate is never shown or saved as another's.
+    private func changePerson(_ change: (inout History) -> Void) {
+        finishReading()
+        history.update(change)
+        session = PulseSession()
+        status = session.status
+        lastRate = nil
+    }
+
+    // MARK: - Frames
 
     private func handle(_ frame: TouchFrame) {
         session.ingest(frame)

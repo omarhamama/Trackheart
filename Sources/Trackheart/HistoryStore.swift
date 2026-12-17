@@ -2,30 +2,29 @@ import Foundation
 import Observation
 import PulseKit
 
-/// The saved readings. Saving is off until the user turns it on.
+/// The people who use the app and their saved readings, kept in step with the file on disk.
 @MainActor
 @Observable
 final class HistoryStore {
-    /// Newest first.
-    private(set) var readings: [Reading] = []
+    private(set) var history: History
     /// What went wrong, to show once.
     var failure: String?
-    var isSaving: Bool {
-        didSet { UserDefaults.standard.set(isSaving, forKey: Self.savingKey) }
-    }
 
-    @ObservationIgnored private let file: ReadingFile
+    @ObservationIgnored private let file: HistoryFile
     /// False when an unreadable history could not be moved out of the way, to avoid overwriting it.
     @ObservationIgnored private var canWrite = true
-    private static let savingKey = "saveHistory"
+    /// Where version 0.2.0, which had no people, kept its saving switch.
+    private static let oldSavingKey = "saveHistory"
     static let defaultURL = URL.applicationSupportDirectory.appending(path: "Trackheart/history.json")
 
     init(url: URL = defaultURL) {
-        file = ReadingFile(url: url)
-        isSaving = UserDefaults.standard.bool(forKey: Self.savingKey)
+        file = HistoryFile(url: url)
+        let name = String(localized: "Me")
+        let person = Person(name: name, isSaving: UserDefaults.standard.bool(forKey: Self.oldSavingKey))
         do {
-            readings = try file.load().sorted { $0.date > $1.date }
+            history = try file.load(firstPerson: person) ?? History(person: person)
         } catch {
+            history = History(person: Person(name: name))
             do {
                 let kept = try file.setAside().lastPathComponent
                 failure = String(localized: "Your saved history couldn't be read. The file was kept as \(kept).")
@@ -36,24 +35,15 @@ final class HistoryStore {
         }
     }
 
-    func add(_ reading: Reading) {
-        guard isSaving else { return }
-        replaceReadings(with: [reading] + readings)
-    }
-
-    func delete(_ ids: Set<Reading.ID>) {
-        replaceReadings(with: readings.filter { !ids.contains($0.id) })
-    }
-
-    func deleteAll() {
-        replaceReadings(with: [])
-    }
-
-    private func replaceReadings(with new: [Reading]) {
-        guard canWrite else { return }
+    /// Changes the history and the file together, or neither.
+    func update(_ change: (inout History) -> Void) {
+        var new = history
+        change(&new)
+        guard canWrite, new != history else { return }
         do {
             try file.save(new)
-            readings = new
+            history = new
+            if file.url == Self.defaultURL { UserDefaults.standard.removeObject(forKey: Self.oldSavingKey) }
         } catch {
             failure = error.localizedDescription
         }

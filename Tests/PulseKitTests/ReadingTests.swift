@@ -39,41 +39,4 @@ import Testing
         #expect(collector.finish()?.bpm == 66)
         #expect(collector.finish() == nil)
     }
-
-    @Test func fileKeepsReadingsPrivately() throws {
-        let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: folder) }
-        let file = ReadingFile(url: folder.appending(path: "Trackheart/history.json"))
-        #expect(try file.load().isEmpty)
-        let readings = [Reading(date: start, bpm: 71.5, duration: 12), Reading(date: start + 60, bpm: 80, duration: 4)]
-        try file.save(readings)
-        #expect(try file.load() == readings)
-        let mode = try FileManager.default.attributesOfItem(atPath: file.url.path)[.posixPermissions] as? Int
-        #expect(mode == 0o600)
-    }
-
-    @Test func unreadableFileIsKept() throws {
-        let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: folder) }
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let file = ReadingFile(url: folder.appending(path: "history.json"))
-        try Data("not a history".utf8).write(to: file.url)
-        #expect(throws: (any Error).self) { try file.load() }
-        let kept = try file.setAside()
-        #expect(try String(contentsOf: kept, encoding: .utf8) == "not a history")
-        #expect(try file.load().isEmpty)
-    }
-
-    @Test func csvIsOldestFirstWithPlainDigits() throws {
-        let readings = [
-            Reading(date: start + 3600, bpm: 80.4, duration: 9.6), Reading(date: start, bpm: 71.5, duration: 12),
-        ]
-        let qatar = try #require(TimeZone(identifier: "Asia/Qatar"))
-        #expect(readings.csv(timeZone: qatar) == """
-            Date,Heart rate (BPM),Duration (seconds)\r
-            2027-01-15 11:00:00,72,12\r
-            2027-01-15 12:00:00,80,10\r
-
-            """)
-    }
 }

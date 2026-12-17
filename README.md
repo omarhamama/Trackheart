@@ -30,8 +30,13 @@ The app follows your Mac's language: English, Arabic, French, Spanish, German or
 just for Trackheart, go to System Settings > General > Language & Region > Applications.
 
 The History button, at the top right, keeps your readings if you turn on saving. Each touch that gets
-a number becomes one reading: its date, average heart rate and length. Export writes them all to a CSV
-file for Numbers or Excel.
+a number becomes one reading: its date, average heart rate and length. Export writes them to a CSV file
+for Numbers or Excel.
+
+If several people use the Mac, add each of them in the menu next to the History button, and pick your
+name before taking a reading. Everyone has their own history and their own saving switch, which starts
+off. The names only keep readings apart, they do not hide them: anyone using the same macOS account can
+switch to any name. For private histories, use separate macOS accounts.
 
 Nothing leaves your Mac. The app does not use the network. History is in
 `~/Library/Application Support/Trackheart/history.json`, which only your account can read.

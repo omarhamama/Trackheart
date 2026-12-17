@@ -3,6 +3,8 @@ import Foundation
 /// One saved heart rate: everything shown between a finger settling and lifting or moving.
 public struct Reading: Codable, Equatable, Identifiable, Sendable {
     public var id: UUID
+    /// Whose it is. Missing only in files from version 0.2.0, which had no people.
+    public var personID: Person.ID?
     /// When the number first appeared.
     public var date: Date
     /// The average over the whole reading.
@@ -10,8 +12,11 @@ public struct Reading: Codable, Equatable, Identifiable, Sendable {
     /// Seconds from the first number shown to the last.
     public var duration: Double
 
-    public init(id: UUID = UUID(), date: Date, bpm: Double, duration: Double) {
+    public init(
+        id: UUID = UUID(), personID: Person.ID? = nil, date: Date, bpm: Double, duration: Double
+    ) {
         self.id = id
+        self.personID = personID
         self.date = date
         self.bpm = bpm
         self.duration = duration
@@ -50,59 +55,5 @@ public struct ReadingCollector: Sendable {
         let reading = Reading(date: first.date, bpm: sum / count, duration: lastTime - first.time)
         self = ReadingCollector()
         return reading
-    }
-}
-
-/// Keeps readings in one file on disk.
-public struct ReadingFile: Sendable {
-    public let url: URL
-
-    public init(url: URL) {
-        self.url = url
-    }
-
-    /// Returns no readings if the file does not exist yet.
-    public func load() throws -> [Reading] {
-        guard FileManager.default.fileExists(atPath: url.path) else { return [] }
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        return try decoder.decode([Reading].self, from: Data(contentsOf: url))
-    }
-
-    /// Replaces the file. Only this Mac user can open it.
-    public func save(_ readings: [Reading]) throws {
-        let files = FileManager.default
-        try files.createDirectory(
-            at: url.deletingLastPathComponent(), withIntermediateDirectories: true,
-            attributes: [.posixPermissions: 0o700])
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
-        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        try encoder.encode(readings).write(to: url, options: .atomic)
-        try files.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
-    }
-
-    /// Renames a file that cannot be read, so that saving again does not destroy it.
-    public func setAside(now: Date = .now) throws -> URL {
-        let name = url.deletingPathExtension().lastPathComponent
-        let kept = url.deletingLastPathComponent()
-            .appending(path: "\(name)-unreadable-\(Int(now.timeIntervalSince1970)).json")
-        try FileManager.default.moveItem(at: url, to: kept)
-        return kept
-    }
-}
-
-extension Sequence<Reading> {
-    /// The readings as a spreadsheet, oldest first. The same in every language, so that files from
-    /// different Macs match.
-    public func csv(timeZone: TimeZone = .current) -> String {
-        var date = Date.VerbatimFormatStyle(
-            format: "\(year: .padded(4))-\(month: .twoDigits)-\(day: .twoDigits) \(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased)):\(minute: .twoDigits):\(second: .twoDigits)",
-            timeZone: timeZone, calendar: Calendar(identifier: .gregorian))
-        date.locale = Locale(identifier: "en_US_POSIX")
-        let rows = sorted { $0.date < $1.date }.map {
-            "\($0.date.formatted(date)),\(Int($0.bpm.rounded())),\(Int($0.duration.rounded()))"
-        }
-        return (["Date,Heart rate (BPM),Duration (seconds)"] + rows).joined(separator: "\r\n") + "\r\n"
     }
 }

@@ -4,6 +4,7 @@ import SwiftUI
 struct ContentView: View {
     let model: HeartModel
     @State private var isShowingHistory = false
+    @State private var personDialog: PersonDialog?
 
     var body: some View {
         Group {
@@ -22,12 +23,14 @@ struct ContentView: View {
         }
         .frame(minWidth: 560, minHeight: 440)
         .toolbar {
+            PersonMenu(model: model, dialog: $personDialog)
             Button("History", systemImage: "clock.arrow.circlepath") { isShowingHistory = true }
                 .help("History")
         }
         .sheet(isPresented: $isShowingHistory) {
-            HistoryView(history: model.history).appLanguage()
+            HistoryView(model: model).appLanguage()
         }
+        .personDialogs($personDialog, model: model)
         .historyAlert(model.history, isEnabled: !isShowingHistory)
     }
 }
