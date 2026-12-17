@@ -100,4 +100,6 @@ to a recording of a real one. Passing tests show the math works, not that it wor
 
 ## License
 
-[MIT](LICENSE)
+Free to use, change and share for noncommercial purposes, under the
+[PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use needs separate permission from
+Omar Hamama.
