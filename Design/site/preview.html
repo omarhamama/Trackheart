@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- The picture shown when a page is shared, 1200 x 630. Open with ?lang=ar and so on, and save it as og.png next to that page. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=block">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Rubik;overflow:hidden}
+#stage{position:relative;overflow:hidden;width:1200px;height:630px;background:#d91a38;color:#fff}
+#deck{position:absolute;overflow:visible}
+[dir=rtl] #deck{transform:scaleX(-1)}
+.in{position:absolute;inset-inline-start:64px}
+.name{top:84px;display:flex;align-items:center;gap:18px;font-weight:600;font-size:50px;letter-spacing:-.012em;direction:ltr}
+.name svg{width:76px;height:78px}
+h1{top:212px;height:264px;display:grid;align-content:center;font-weight:600;font-size:84px;line-height:1.05;letter-spacing:-.012em;white-space:nowrap}
+[dir=rtl] .name{left:auto;right:64px}
+[dir=rtl] h1{letter-spacing:0;line-height:1.25}
+p{top:508px;font-size:29px;white-space:nowrap}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="core" d="M512 310C501 309 494 298 484 292C474 286 464 282 453 279C442 276 431 275 419 275C408 275 397 276 386 279C375 282 365 286 355 291C345 297 336 304 328 311C319 319 312 328 306 337C301 347 296 357 293 368C289 379 287 390 287 401C286 413 287 424 290 435C292 446 296 456 301 466C306 476 313 486 320 494C328 503 336 510 344 518C352 526 360 534 368 542C376 550 383 558 391 566C399 574 407 582 415 590C423 598 431 606 439 614C447 622 455 630 463 638C471 646 479 654 487 662C495 669 501 683 512 683C523 683 529 669 537 662C545 654 553 646 561 638C569 630 577 622 585 614C593 606 601 598 609 590C617 582 625 574 633 566C641 558 648 550 656 542C664 534 672 526 680 518C688 510 696 503 704 494C711 486 718 476 723 466C728 456 732 446 734 435C737 424 738 413 737 401C737 390 735 379 731 368C728 357 723 347 718 337C712 328 705 319 696 311C688 304 679 297 669 291C659 286 649 282 638 279C627 276 616 275 605 275C593 275 582 276 571 279C560 282 550 286 540 292C530 298 523 309 512 310Z"/><g id="mark" fill="#fff"><use href="#core"/><path d="M433 225C419 224 405 225 392 227C378 229 365 232 352 237C339 243 327 249 316 257C304 264 294 273 285 284C276 294 267 305 261 317C254 329 248 341 245 354C241 367 238 381 237 395C236 408 237 422 239 436C241 449 245 462 250 475C255 488 262 500 270 511C278 522 287 532 297 542C306 552 316 561 326 571C335 581 345 590 355 600C364 610 374 620 384 629C394 639 403 649 413 658C423 668 432 678 442 687C452 697 461 707 471 716C481 726 490 736 500 745C510 755 523 747 532 737C542 727 552 718 561 708C571 698 581 689 590 679C600 669 610 660 620 650C629 640 639 630 649 621C658 611 668 601 678 592M774 475C781 456 786 436 787 415C788 395 785 374 780 355C774 335 764 316 752 300C740 283 725 268 708 257C691 245 672 236 653 231C633 226 612 224 591 225M354 182C328 190 303 202 281 217C259 233 240 253 225 275C210 298 199 323 192 349C185 375 183 402 186 429C188 456 196 482 207 507C219 531 235 553 254 573M769 574C788 555 804 533 816 509C828 484 835 458 838 431C841 404 839 377 832 351C826 325 815 300 800 277C785 255 766 235 744 219C723 203 698 190 672 183" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/></g>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eceef1"/><stop offset="1" stop-color="#c3c6cc"/></linearGradient>
+<linearGradient id="pad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dfe2e6"/><stop offset="1" stop-color="#cfd2d7"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#e0a27f"/><stop offset="1" stop-color="#c47f5e"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ef5350" stop-opacity="0"/><stop offset=".35" stop-color="#ef5350"/></linearGradient>
+<clipPath id="finger"><path d="M-47 8C-47-64 47-64 47 8C47 60 54 110 56 300H-56C-54 110-47 60-47 8Z"/></clipPath></defs></svg>
+<div id="stage"><div class="in name"><svg viewBox="190 170 644 660"><use href="#mark" fill="#fff"/></svg>Trackheart</div><h1 class="in"></h1><p class="in"></p><svg id="deck" viewBox="0 0 700 1100"></svg></div><script>
+const TEXT={
+en:['Your trackpad<br>can feel<br>your pulse.','Free for Mac, noncommercial use'],
+ar:['لوحة التتبع<br>تشعر بنبضك','مجاني لأجهزة Mac، للاستخدام غير التجاري'],
+fr:['Votre trackpad<br>peut sentir<br>votre pouls.','Gratuit pour Mac, usage non commercial'],
+es:['Tu trackpad<br>puede sentir<br>tu pulso.','Gratis para Mac, uso no comercial'],
+de:['Dein Trackpad<br>kann deinen<br>Puls fühlen.','Kostenlos für Mac, nichtkommerziell'],
+tr:['İzleme dörtgenin<br>nabzını<br>hissedebilir.','Mac için ücretsiz, ticari olmayan kullanım']};
+const lang=new URLSearchParams(location.search).get('lang')||'en',[big,small]=TEXT[lang],h1=document.querySelector('h1'),rtl=lang==='ar';
+document.documentElement.lang=lang;document.documentElement.dir=rtl?'rtl':'ltr';h1.innerHTML=big;document.querySelector('p').textContent=small;
+const L={pad:[726,84,860],left:-40,fx:225};const ridges=["M-66 34A72 72 0 0 1-18-66M14-67A72 72 0 0 1 68 28","M-88 26A91 91 0 0 1-40-82M-8-90A91 91 0 0 1 88 18","M-109 14A110 110 0 0 1-62-91M20-108A110 110 0 0 1 108-14"];
+
+const FX=L.fx,FY=300,ROT=-13,$=i=>document.getElementById(i);
+$('deck').innerHTML=`<path d="M${L.left} 1100V44Q${L.left} 12 ${L.left+32} 12H868Q900 12 900 44V1100Z" fill="url(#metal)"/><path d="M${L.left+1} 1100V44Q${L.left+1} 13 ${L.left+32} 13H868Q899 13 899 44V1100" fill="none" stroke="#fff" stroke-width="2"/>
+<g fill="#202124">${[[-176,48],[-120,48],[-64,48],[-8,48],[48,48],[104,62],[174,270],[452,62],[522,48],[578,48],[634,48],[690,48],[746,48],[802,74]].filter(k=>k[0]>L.left+20).map(([x,w])=>`<rect x="${x}" y="64" width="${w}" height="46" rx="7"/>`).join('')}</g>
+<rect x="40" y="142" width="620" height="900" rx="18" fill="url(#pad0)" stroke="#a9adb4" stroke-width="2"/>
+<clipPath id="pc"><rect x="41" y="143" width="618" height="900" rx="17"/></clipPath><g id="rip" clip-path="url(#pc)" fill="none" stroke="#d91a38"></g>
+<g id="fing"><path id="shade" d="M-47 8C-47-64 47-64 47 8C47 60 54 110 58 300L70 1200H-70L-58 300C-54 110-47 60-47 8Z" fill="#5b5f68"/>
+<g clip-path="url(#fc)"><rect x="-80" y="-60" width="160" height="1300" fill="url(#skin)"/><path d="M20-60C34 0 30 90 34 300L44 1200H90V-60Z" fill="#a9644a" opacity=".45"/>
+<path d="M-27-4C-27-46 27-46 27-4L24 26C22 40-22 40-24 26Z" fill="#f3c9b3"/><path d="M-27-4C-27-46 27-46 27-4C22-30-22-30-27-4Z" fill="#fff" opacity=".75"/><path d="M-18 0Q-17-18-9-22" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>
+<path d="M-28 106Q0 114 28 106M-31 118Q0 127 31 118M-24 130Q0 137 24 130M-34 330Q0 340 34 330M-37 344Q0 354 37 344" stroke="#9a5a40" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/></g></g>
+<defs><linearGradient id="pad0" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4e6ea"/><stop offset="1" stop-color="#cfd2d7"/></linearGradient><clipPath id="fc"><path d="M-47 8C-47-64 47-64 47 8C47 60 54 110 58 300L70 1200H-70L-58 300C-54 110-47 60-47 8Z"/></clipPath></defs>`;
+$('deck').style.cssText=`${rtl?'right':'left'}:${L.pad[0]}px;top:${L.pad[1]}px;width:${L.pad[2]}px;height:${L.pad[2]*1100/700}px`;
+$('fing').setAttribute('transform',`translate(${FX} ${FY}) rotate(${ROT})`);$('shade').setAttribute('transform','translate(-12 9)');$('shade').setAttribute('opacity','.36');
+$('rip').innerHTML=ridges.map(d=>`<path transform="translate(${FX} ${FY}) rotate(${ROT})" d="${d}" stroke-width="9" stroke-linecap="round"/>`).join('')+[[165,.5,5.5],[235,.28,4]].map(([r,o,w])=>`<circle cx="${FX}" cy="${FY}" r="${r}" opacity="${o}" stroke-width="${w}"/>`).join('');
+// The headline is as large as its longest line allows.
+window.ready=Promise.all([600,400].map(w=>document.fonts.load(w+' 40px Rubik',big+small+'Trackheart'))).then(()=>{let n=rtl?112:84;do h1.style.fontSize=n+'px';while(h1.scrollWidth>566&&n-->40);return n});
+</script></body></html>

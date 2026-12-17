@@ -58,8 +58,10 @@ Needs Xcode.
 ```
 
 Translations are in `Resources`, one folder per language. The icon is `Design/Trackheart.icon`, which
-opens in Icon Composer. The installer window is in `Design/installer`. The product page is
-`docs/index.html`, and everything in `docs` is what trackheart.github.io serves.
+opens in Icon Composer. The installer window is in `Design/installer`.
+
+The website has one page per language. Edit `Design/site/page.html` or `languages.json`, then run
+`python3 Design/site/build.py`. It writes `docs`, which is what trackheart.github.io serves.
 
 ## How it works
 

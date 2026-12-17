@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Made by Design/site/build.py. Edit page.html there. -->
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <title>Trackheart for Mac: read your pulse from your trackpad</title>
@@ -8,6 +9,13 @@
 <meta name="author" content="Omar Hamama">
 <meta name="theme-color" content="#d91a38">
 <link rel="canonical" href="https://trackheart.github.io/">
+<link rel="alternate" hreflang="en" href="https://trackheart.github.io/">
+<link rel="alternate" hreflang="ar" href="https://trackheart.github.io/ar/">
+<link rel="alternate" hreflang="fr" href="https://trackheart.github.io/fr/">
+<link rel="alternate" hreflang="es" href="https://trackheart.github.io/es/">
+<link rel="alternate" hreflang="de" href="https://trackheart.github.io/de/">
+<link rel="alternate" hreflang="tr" href="https://trackheart.github.io/tr/">
+<link rel="alternate" hreflang="x-default" href="https://trackheart.github.io/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -21,12 +29,22 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A fingertip on a MacBook trackpad with red rings around it, and the words: Your trackpad can feel your pulse.">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Trackheart for Mac: read your pulse from your trackpad">
 <meta name="twitter:description" content="Rest one fingertip on your MacBook’s trackpad and Trackheart shows your heart rate. Free for noncommercial use on macOS 15 or later. Not for medical use.">
 <meta name="twitter:image" content="https://trackheart.github.io/og.png">
 <meta name="twitter:image:alt" content="A fingertip on a MacBook trackpad with red rings around it, and the words: Your trackpad can feel your pulse.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Trackheart", "description": "Rest one fingertip on your MacBook’s trackpad and Trackheart shows your heart rate. Free for noncommercial use on macOS 15 or later. Not for medical use.", "url": "https://trackheart.github.io/", "image": "https://trackheart.github.io/og.png", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 15 or later", "downloadUrl": "https://github.com/omarhamama/Trackheart/releases/latest/download/Trackheart.dmg", "license": "https://polyformproject.org/licenses/noncommercial/1.0.0", "inLanguage": ["en", "ar", "fr", "es", "de", "tr"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Omar Hamama", "url": "https://github.com/omarhamama"}, "sameAs": ["https://github.com/omarhamama/Trackheart", "https://www.facebook.com/profile.php?id=61597902232674"]}</script>
+<script>
+{const l=["ar", "fr", "es", "de", "tr"];let k;try{k=localStorage.getItem('trackheart-lang')}catch{}
+k??=navigator.languages.map(x=>x.slice(0,2)).find(x=>x==='en'||l.includes(x));
+if(l.includes(k)&&!document.referrer.startsWith(location.origin+'/'))location.replace(k+'/'+location.hash)}
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--red:light-dark(#d91a38,#b8122c);--deep:light-dark(#4a0714,#33050e);--bg:light-dark(#fff,#160a0c);--ink:light-dark(#22080d,#fdeeee);--soft:light-dark(#6d4a50,#d0aeb3);--line:light-dark(#ecd5d8,#43242a);--hot:light-dark(#d91a38,#ff6270)}
@@ -99,9 +117,9 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor
 .pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px)}
 .pair>div{display:grid;gap:22px;align-content:start}
 .talk{display:grid}
-.talk button{font:inherit;text-align:start;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;min-height:56px;padding:6px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-size:20px}
-.talk button span{font-size:15px;color:var(--soft)}
-.talk button:hover,.talk [aria-pressed=true]{color:var(--hot)}
+.talk a{text-decoration:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;min-height:56px;padding:6px 0;border-bottom:1px solid var(--line);font-size:20px}
+.talk a span{font-size:15px;color:var(--soft)}
+.talk a:hover,.talk [aria-current]{color:var(--hot)}
 .zero{font-size:clamp(88px,12vw,150px);font-weight:600;line-height:.85;color:var(--hot)}
 
 .down{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
@@ -148,25 +166,25 @@ footer a,.me summary{min-height:44px;display:inline-flex;align-items:center;text
 <div class="red">
 <header>
 <a class="brand" href="#top" id="top"><svg viewBox="190 170 644 660" aria-hidden="true"><use href="#mark"/></svg>Trackheart</a>
-<nav><a href="#how" data-t="n1">How it works</a><a href="#use" data-t="n2">Take a reading</a><a href="#get" data-t="n3">Download</a></nav>
-<select id="lang" aria-label="Language"></select>
+<nav><a href="#how">How it works</a><a href="#use">Take a reading</a><a href="#get">Download</a></nav>
+<select id="lang" aria-label="Language"><option value="./" lang="en" selected>English</option><option value="ar/" lang="ar">العربية</option><option value="fr/" lang="fr">Français</option><option value="es/" lang="es">Español</option><option value="de/" lang="de">Deutsch</option><option value="tr/" lang="tr">Türkçe</option></select>
 </header>
 <section class="band hero">
 <div class="pitch">
-<h1 data-t="h1">Your trackpad can feel your pulse</h1>
-<p data-t="lead">Rest one fingertip on your MacBook and Trackheart finds your heart rate. Nothing to wear, nothing to plug in.</p>
-<a class="get" href="https://github.com/omarhamama/Trackheart/releases/latest/download/Trackheart.dmg" data-t="btn">Download for Mac</a>
-<small data-t="needs">Free for noncommercial use. Needs macOS 15 and a Force Touch trackpad.</small>
-<small data-t="sim">The reading shown here is simulated. For curiosity, not for medical use.</small>
+<h1>Your trackpad can feel your pulse</h1>
+<p>Rest one fingertip on your MacBook and Trackheart finds your heart rate. Nothing to wear, nothing to plug in.</p>
+<a class="get" href="https://github.com/omarhamama/Trackheart/releases/latest/download/Trackheart.dmg">Download for Mac</a>
+<small>Free for noncommercial use. Needs macOS 15 and a Force Touch trackpad.</small>
+<small>The reading shown here is simulated. For curiosity, not for medical use.</small>
 </div>
 <div class="scene">
 <div class="win" role="img" aria-label="Trackheart: 72 BPM" id="win">
-<div class="bar"><i></i><i></i><i></i><b>Trackheart</b><em><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><circle cx="10" cy="8" r="2.5"/><path d="M5.2 15.6C6.6 12.6 13.4 12.6 14.8 15.6"/></svg><span data-t="who">Faten</span></em><svg viewBox="0 0 20 20" fill="none" stroke="#b5b5b5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 10A7 7 0 1 0 5.6 4.7M3 3.6V7H6.4M10 6V10.3L12.8 12"/></svg></div>
-<div class="rate"><svg viewBox="280 262 464 440"><use href="#core" fill="#ef5350"/></svg><div><strong>72</strong><span data-t="bpm">BPM</span><p data-t="reading">Reading your pulse</p></div></div>
+<div class="bar"><i></i><i></i><i></i><b>Trackheart</b><em><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><circle cx="10" cy="8" r="2.5"/><path d="M5.2 15.6C6.6 12.6 13.4 12.6 14.8 15.6"/></svg><span>Faten</span></em><svg viewBox="0 0 20 20" fill="none" stroke="#b5b5b5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 10A7 7 0 1 0 5.6 4.7M3 3.6V7H6.4M10 6V10.3L12.8 12"/></svg></div>
+<div class="rate"><svg viewBox="280 262 464 440"><use href="#core" fill="#ef5350"/></svg><div><strong>72</strong><span>BPM</span><p>Reading your pulse</p></div></div>
 <svg class="wave" viewBox="0 0 400 96" preserveAspectRatio="none"><path id="wave" fill="none" stroke="url(#fade)" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
-<div class="press"><span data-t="press">Finger pressure</span><span data-t="grams">28 g</span></div>
+<div class="press"><span>Finger pressure</span><span>28 g</span></div>
 <div class="gauge"><i></i><b></b></div>
-<div class="foot"><span data-t="curious">For curiosity, not for medical use</span><span data-t="by">Created by Omar Hamama</span></div>
+<div class="foot"><span>For curiosity, not for medical use</span><span>Created by Omar Hamama</span></div>
 </div>
 <svg viewBox="0 0 700 400" aria-hidden="true">
 <path d="M0 400V44Q0 12 32 12H668Q700 12 700 44V400Z" fill="url(#metal)"/><path d="M1 400V44Q1 13 32 13H668Q699 13 699 44V400" fill="none" stroke="#fff" stroke-width="2"/>
@@ -186,51 +204,51 @@ footer a,.me summary{min-height:44px;display:inline-flex;align-items:center;text
 <main>
 <section class="band why" id="how">
 <div>
-<h2 data-t="h2a">One beat is too faint to see. Forty seconds of them stand out.</h2>
-<p data-t="a1">Each heartbeat swells your fingertip slightly, so a little more of it touches the trackpad. Trackheart measures that contact about 125 times a second.</p>
-<p data-t="a2">A single beat is smaller than the sensor's own jitter. Added together, the beats form a rhythm that rises out of the noise. Drag the slider to see it happen.</p>
-<p data-t="a3">The app shows a number only when the rhythm is clear and steady. Otherwise it tells you it hasn't found one.</p>
+<h2>One beat is too faint to see. Forty seconds of them stand out.</h2>
+<p>Each heartbeat swells your fingertip slightly, so a little more of it touches the trackpad. Trackheart measures that contact about 125 times a second.</p>
+<p>A single beat is smaller than the sensor's own jitter. Added together, the beats form a rhythm that rises out of the noise. Drag the slider to see it happen.</p>
+<p>The app shows a number only when the rhythm is clear and steady. Otherwise it tells you it hasn't found one.</p>
 </div>
 <div class="lab">
 <output id="say" for="secs"></output>
 <svg id="chart" role="img" aria-labelledby="say"></svg>
-<label for="secs"><span data-t="secs">Seconds of listening</span><span id="n">12</span></label>
+<label for="secs"><span>Seconds of listening</span><span id="n">12</span></label>
 <input type="range" id="secs" min="5" max="40" value="12">
-<small data-t="simsig">Simulated signal with a pulse of 72 beats per minute.</small>
+<small>Simulated signal with a pulse of 72 beats per minute.</small>
 </div>
 </section>
 
 <section class="band deep take" id="use">
-<h2 data-t="h2b">Rest a finger, let your hand go loose, and wait</h2>
+<h2>Rest a finger, let your hand go loose, and wait</h2>
 <div>
 <div class="time" aria-hidden="true"><i></i><i></i></div>
 <ol class="steps" style="margin-top:22px">
-<li><b data-t="t1">First 20 seconds</b><p data-t="b1">Touch the trackpad as lightly as you can with one fingertip, and keep still. Moving starts the reading over.</p></li>
-<li><b data-t="t2">20 to 40 seconds</b><p data-t="b2">Your heart rate appears, and keeps updating for as long as your finger stays down. If nothing shows up, relax your hand or try another finger. Each beat plays a soft chord, which you can turn off.</p></li>
+<li><b>First 20 seconds</b><p>Touch the trackpad as lightly as you can with one fingertip, and keep still. Moving starts the reading over.</p></li>
+<li><b>20 to 40 seconds</b><p>Your heart rate appears, and keeps updating for as long as your finger stays down. If nothing shows up, relax your hand or try another finger. Each beat plays a soft chord, which you can turn off.</p></li>
 </ol>
 </div>
 </section>
 
 <section class="band why" id="history">
 <div>
-<h2 data-t="h2g">Keep a history, if you want one</h2>
-<p data-t="g1">Saving is off until you turn it on. After that, each reading is kept with its date, average heart rate and length.</p>
-<p data-t="g2">Export everything as a CSV file for Numbers or Excel, or delete it, whenever you like.</p>
-<p data-t="g3">Sharing a Mac? Add a name for each person. Everyone gets their own history and decides for themselves whether to save it.</p>
-<small class="note" data-t="smp">The readings shown here are samples.</small>
+<h2>Keep a history, if you want one</h2>
+<p>Saving is off until you turn it on. After that, each reading is kept with its date, average heart rate and length.</p>
+<p>Export everything as a CSV file for Numbers or Excel, or delete it, whenever you like.</p>
+<p>Sharing a Mac? Add a name for each person. Everyone gets their own history and decides for themselves whether to save it.</p>
+<small class="note">The readings shown here are samples.</small>
 </div>
-<div class="win log"><em><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><circle cx="10" cy="8" r="2.5"/><path d="M5.2 15.6C6.6 12.6 13.4 12.6 14.8 15.6"/></svg><span data-t="who">Faten</span></em><div><span data-t="save">Save my readings</span><i></i></div><ul id="rows"></ul></div>
+<div class="win log"><em><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><circle cx="10" cy="8" r="2.5"/><path d="M5.2 15.6C6.6 12.6 13.4 12.6 14.8 15.6"/></svg><span>Faten</span></em><div><span>Save my readings</span><i></i></div><ul id="rows"></ul></div>
 </section>
 
-<section class="band pair tint">
+<section class="band pair tint" id="languages">
 <div>
-<h2 data-t="h2c">It follows your Mac's language</h2>
-<div class="talk" id="talk"></div>
+<h2>It follows your Mac's language</h2>
+<div class="talk"><a href="./#languages" hreflang="en" lang="en" aria-current=page>Reading your pulse<span>English</span></a><a href="ar/#languages" hreflang="ar" lang="ar">تجري قراءة نبضك<span>العربية</span></a><a href="fr/#languages" hreflang="fr" lang="fr">Lecture de votre pouls<span>Français</span></a><a href="es/#languages" hreflang="es" lang="es">Leyendo tu pulso<span>Español</span></a><a href="de/#languages" hreflang="de" lang="de">Dein Puls wird gemessen<span>Deutsch</span></a><a href="tr/#languages" hreflang="tr" lang="tr">Nabzın okunuyor<span>Türkçe</span></a></div>
 </div>
 <div>
 <div class="zero" aria-hidden="true">0</div>
-<h3 data-t="h3d">readings sent anywhere</h3>
-<p data-t="d1">Your pulse stays on your Mac. The app never uses the network and has no account.</p>
+<h3>readings sent anywhere</h3>
+<p>Your pulse stays on your Mac. The app never uses the network and has no account.</p>
 </div>
 </section>
 </main>
@@ -238,66 +256,33 @@ footer a,.me summary{min-height:44px;display:inline-flex;align-items:center;text
 <div class="red">
 <section class="band down" id="get">
 <div>
-<h2 data-t="h2e">Install Trackheart</h2>
+<h2>Install Trackheart</h2>
 <ol>
-<li data-t="i1">Open Trackheart.dmg and drag Trackheart to Applications.</li>
-<li data-t="i2">Open the app. macOS blocks it the first time, because Apple has not notarized it.</li>
-<li data-t="i3">Go to System Settings > Privacy & Security and click Open Anyway.</li>
+<li>Open Trackheart.dmg and drag Trackheart to Applications.</li>
+<li>Open the app. macOS blocks it the first time, because Apple has not notarized it.</li>
+<li>Go to System Settings > Privacy & Security and click Open Anyway.</li>
 </ol>
-<a class="get" href="https://github.com/omarhamama/Trackheart/releases/latest/download/Trackheart.dmg" data-t="btn">Download for Mac</a>
+<a class="get" href="https://github.com/omarhamama/Trackheart/releases/latest/download/Trackheart.dmg">Download for Mac</a>
 </div>
 <div>
-<h3 data-t="h3f">Before you download</h3>
+<h3>Before you download</h3>
 <dl>
-<div><dt data-t="q1">You need</dt><dd data-t="r1">macOS 15 or later, and the built-in trackpad of a MacBook Air or MacBook Pro, or a Magic Trackpad 2 or later.</dd></div>
-<div><dt data-t="q2">Tested on</dt><dd data-t="r2">One Mac so far, an M1 Max MacBook Pro.</dd></div>
-<div><dt data-t="q3">Accuracy</dt><dd data-t="r3">Not yet compared with a heart rate monitor. Slow pulses, around 50 beats per minute, are often missed.</dd></div>
-<div><dt data-t="q4">Not medical</dt><dd data-t="r4">Don't use it to make decisions about your health.</dd></div>
-<div><dt data-t="q5">License</dt><dd><span data-t="r5">Free for personal and other noncommercial use. Commercial use needs permission:</span> <a href="#me">Omar Hamama</a><br><a href="https://github.com/omarhamama/Trackheart/blob/main/LICENSE" hreflang="en" data-t="lic">Read the license</a></dd></div>
+<div><dt>You need</dt><dd>macOS 15 or later, and the built-in trackpad of a MacBook Air or MacBook Pro, or a Magic Trackpad 2 or later.</dd></div>
+<div><dt>Tested on</dt><dd>One Mac so far, an M1 Max MacBook Pro.</dd></div>
+<div><dt>Accuracy</dt><dd>Not yet compared with a heart rate monitor. Slow pulses, around 50 beats per minute, are often missed.</dd></div>
+<div><dt>Not medical</dt><dd>Don't use it to make decisions about your health.</dd></div>
+<div><dt>License</dt><dd><span>Free for personal and other noncommercial use. Commercial use needs permission:</span> <a href="#me">Omar Hamama</a><br><a href="https://github.com/omarhamama/Trackheart/blob/main/LICENSE" hreflang="en">Read the license</a></dd></div>
 </dl>
 </div>
 </section>
-<footer><details class="me" id="me"><summary data-t="by">Created by Omar Hamama</summary><div><b>Omar Hamama</b><p data-t="bio">I'm an Innovation Specialist at Fadaat Media with senior-level development and solution architecture skills. I design and build digital platforms from start to finish, including VOD systems, DMCA and content-protection solutions, and real-time media monitoring systems. I also manage ad operations, from ad stacks and revenue reporting to programmatic and video advertising, and I build automation that makes workflows faster. I work hands-on with cloud infrastructure and AI, and I'm fluent in Arabic, French and English.</p><a href="mailto:OmarHamamax@gmail.com" dir="ltr">OmarHamamax@gmail.com</a></div></details><a href="https://github.com/omarhamama/Trackheart" data-t="src">Source code</a></footer>
+<footer><details class="me" id="me"><summary>Created by Omar Hamama</summary><div><b>Omar Hamama</b><p>I'm an Innovation Specialist at Fadaat Media with senior-level development and solution architecture skills. I design and build digital platforms from start to finish, including VOD systems, DMCA and content-protection solutions, and real-time media monitoring systems. I also manage ad operations, from ad stacks and revenue reporting to programmatic and video advertising, and I build automation that makes workflows faster. I work hands-on with cloud infrastructure and AI, and I'm fluent in Arabic, French and English.</p><a href="mailto:OmarHamamax@gmail.com" dir="ltr">OmarHamamax@gmail.com</a></div></details><a href="https://github.com/omarhamama/Trackheart">Source code</a></footer>
 </div>
 
 <script>
 {
 const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
-const L={en:['English','Reading your pulse'],ar:['العربية','تجري قراءة نبضك'],fr:['Français','Lecture de votre pouls'],es:['Español','Leyendo tu pulso'],de:['Deutsch','Dein Puls wird gemessen'],tr:['Türkçe','Nabzın okunuyor']};
-const T={
-ar:{n1:'كيف يعمل',n2:'قياس النبض',n3:'تنزيل',h1:'لوحة التتبع تشعر بنبضك',lead:'ضع طرف إصبع واحد على جهاز MacBook ليعرف Trackheart معدل نبضك. لا شيء ترتديه، ولا شيء توصله.',btn:'تنزيل لأجهزة Mac',needs:'مجاني للاستخدام غير التجاري. يتطلب macOS 15 ولوحة تتبع تدعم Force Touch.',sim:'القراءة المعروضة هنا محاكاة. للفضول فقط، وليس للاستخدام الطبي.',bpm:'نبضة/د',press:'ضغط الإصبع',grams:'28 غرام',curious:'للفضول فقط، وليس للاستخدام الطبي',by:'من إنشاء Omar Hamama',bio:'أعمل في اختصاص الابتكار لدى Fadaat Media، وأملك مهارات متقدمة في التطوير وهندسة الحلول التقنية. أصمم المنصات الرقمية وأبنيها من البداية إلى النهاية، ومنها أنظمة الفيديو عند الطلب (VOD)، وحلول DMCA وحماية المحتوى، وأنظمة رصد الإعلام في الوقت الفعلي. أدير أيضًا عمليات الإعلانات، من المنظومات الإعلانية وتقارير الإيرادات إلى الإعلانات المبرمجة وإعلانات الفيديو، وأبني حلول أتمتة تسرّع سير العمل. أعمل مباشرةً على البنية التحتية السحابية والذكاء الاصطناعي، وأتقن العربية والفرنسية والإنجليزية.',
-h2a:'نبضة واحدة أضعف من أن تُرى، لكن نبضات 40 ثانية تظهر بوضوح',a1:'مع كل نبضة ينتفخ طرف إصبعك قليلًا، فتلامس مساحة أكبر منه لوحة التتبع. يقيس Trackheart هذه المساحة نحو 125 مرة في الثانية.',a2:'النبضة الواحدة أصغر من تشويش المستشعر نفسه. لكن عند جمع النبضات معًا يظهر إيقاع يعلو على التشويش. حرّك المؤشر لترى ذلك.',a3:'لا يعرض التطبيق رقمًا إلا عندما يكون الإيقاع واضحًا وثابتًا. وإن لم يجده أخبرك بذلك.',secs:'ثواني الاستماع',simsig:'إشارة محاكاة بنبض 72 نبضة في الدقيقة.',
-h2b:'ضع إصبعك وأرخِ يدك وانتظر',t1:'أول 20 ثانية',b1:'المس لوحة التتبع بطرف إصبع واحد بأخف ما يمكن، ولا تتحرّك. أي حركة تعيد القياس من البداية.',t2:'من 20 إلى 40 ثانية',b2:'يظهر معدل نبضك ويستمر تحديثه ما دام إصبعك في مكانه. إن لم يظهر شيء، فأرخِ يدك أو جرّب إصبعًا آخر. مع كل نبضة تسمع نغمات هادئة يمكنك إيقافها.',
-h2c:'يتبع لغة جهازك',h3d:'قراءات تُرسَل إلى أي مكان',d1:'يبقى نبضك على جهازك. لا يستخدم التطبيق الشبكة أبدًا، ولا يطلب حسابًا.',h2g:'احتفظ بسجل إن أردت',g1:'الحفظ متوقف إلى أن تفعّله. بعدها تُحفظ كل قراءة مع تاريخها ومتوسط النبض ومدتها.',g2:'صدّر كل القراءات في ملف CSV لفتحه في Numbers أو Excel، أو احذفها متى شئت.',g3:'تتشاركون جهاز Mac واحدًا؟ أضف اسمًا لكل شخص. لكل واحد سجله الخاص، ويقرر بنفسه إن كان يريد حفظه.',who:'فاتن',smp:'القراءات المعروضة هنا أمثلة.',save:'حفظ قراءاتي',
-h2e:'تثبيت Trackheart',i1:'افتح Trackheart.dmg واسحب Trackheart إلى مجلد التطبيقات.',i2:'افتح التطبيق. سيمنعه macOS في المرة الأولى لأن Apple لم توثّقه.',i3:'انتقل إلى إعدادات النظام > الخصوصية والأمن، ثم انقر على «فتح على أي حال».',h3f:'قبل التنزيل',q1:'ما تحتاج إليه',r1:'macOS 15 أو أحدث، مع لوحة التتبع المدمجة في MacBook Air أو MacBook Pro، أو Magic Trackpad 2 أو أحدث.',q2:'جُرّب على',r2:'جهاز واحد حتى الآن: MacBook Pro بشريحة M1 Max.',q3:'الدقة',r3:'لم يُقارَن بعد بجهاز لقياس النبض. وكثيرًا ما يفوته النبض البطيء، نحو 50 نبضة في الدقيقة.',q4:'ليس طبيًا',r4:'لا تعتمد عليه في قرارات تخص صحتك.',q5:'الترخيص',r5:'مجاني للاستخدام الشخصي وسائر الاستخدامات غير التجارية. الاستخدام التجاري يحتاج إلى إذن:',lic:'اقرأ الترخيص',src:'الشيفرة المصدرية',s:['تشويش فقط حتى الآن','إيقاع قرب 72، وليس واضحًا بعد','إيقاع واضح عند 72'],x:'نبضة في الدقيقة'},
-fr:{n1:'Fonctionnement',n2:'Prendre une mesure',n3:'Télécharger',h1:'Votre trackpad peut sentir votre pouls',lead:'Posez le bout d’un doigt sur votre MacBook et Trackheart trouve votre fréquence cardiaque. Rien à porter, rien à brancher.',btn:'Télécharger pour Mac',needs:'Gratuit pour un usage non commercial. Nécessite macOS 15 et un trackpad Force Touch.',sim:'La mesure affichée ici est simulée. Par curiosité, pas pour un usage médical.',bpm:'BPM',press:'Pression du doigt',grams:'28 g',curious:'Par curiosité, pas pour un usage médical',by:'Créé par Omar Hamama',bio:'Je suis spécialiste de l’innovation chez Fadaat Media, avec un niveau senior en développement et en architecture de solutions. Je conçois et développe des plateformes numériques de bout en bout, notamment des systèmes de VOD, des solutions DMCA et de protection des contenus, et des systèmes de veille média en temps réel. Je gère aussi les opérations publicitaires, des ad stacks et du suivi des revenus à la publicité programmatique et vidéo, et je crée des automatisations qui accélèrent les processus. Je travaille concrètement avec l’infrastructure cloud et l’IA, et je parle couramment arabe, français et anglais.',
-h2a:'Un battement est trop faible pour être vu. Quarante secondes de battements ressortent.',a1:'À chaque battement, le bout du doigt gonfle légèrement et touche un peu plus le trackpad. Trackheart mesure ce contact environ 125 fois par seconde.',a2:'Un seul battement est plus petit que le bruit du capteur. Additionnés, les battements forment un rythme qui sort du bruit. Déplacez le curseur pour le voir.',a3:'L’app n’affiche un nombre que si le rythme est net et stable. Sinon, elle vous dit qu’elle ne l’a pas trouvé.',secs:'Secondes d’écoute',simsig:'Signal simulé avec un pouls de 72 battements par minute.',
-h2b:'Posez un doigt, détendez la main et attendez',t1:'20 premières secondes',b1:'Touchez le trackpad le plus légèrement possible du bout d’un doigt, sans bouger. Tout mouvement relance la mesure.',t2:'De 20 à 40 secondes',b2:'Votre fréquence cardiaque s’affiche et se met à jour tant que le doigt reste posé. Si rien n’apparaît, détendez la main ou changez de doigt. Chaque battement joue un accord doux, que vous pouvez couper.',
-h2c:'Elle suit la langue de votre Mac',h3d:'mesure envoyée où que ce soit',d1:'Votre pouls reste sur votre Mac. L’app n’utilise jamais le réseau et ne demande pas de compte.',h2g:'Gardez un historique, si vous le voulez',g1:'L’enregistrement est désactivé tant que vous ne l’activez pas. Ensuite, chaque mesure est conservée avec sa date, la fréquence moyenne et sa durée.',g2:'Exportez le tout en fichier CSV pour Numbers ou Excel, ou supprimez-le, quand vous voulez.',g3:'Vous partagez un Mac ? Ajoutez un nom par personne. Chacun a son propre historique et décide s’il veut l’enregistrer.',who:'Faten',smp:'Les mesures affichées ici sont des exemples.',save:'Enregistrer mes mesures',
-h2e:'Installer Trackheart',i1:'Ouvrez Trackheart.dmg et glissez Trackheart dans Applications.',i2:'Ouvrez l’app. macOS la bloque la première fois, car Apple ne l’a pas notariée.',i3:'Allez dans Réglages Système > Confidentialité et sécurité, puis cliquez sur Ouvrir quand même.',h3f:'Avant de télécharger',q1:'Il vous faut',r1:'macOS 15 ou version ultérieure, et le trackpad intégré d’un MacBook Air ou MacBook Pro, ou un Magic Trackpad 2 ou plus récent.',q2:'Testé sur',r2:'Un seul Mac pour l’instant, un MacBook Pro M1 Max.',q3:'Précision',r3:'Pas encore comparée à un cardiofréquencemètre. Les pouls lents, autour de 50 battements par minute, échappent souvent à l’app.',q4:'Non médical',r4:'Ne l’utilisez pas pour prendre des décisions sur votre santé.',q5:'Licence',r5:'Gratuit pour un usage personnel ou tout autre usage non commercial. L’usage commercial nécessite une autorisation :',lic:'Lire la licence',src:'Code source',s:['Seulement du bruit pour l’instant','Un rythme vers 72, pas encore net','Rythme net à 72'],x:'Battements par minute'},
-es:{n1:'Cómo funciona',n2:'Tomar el pulso',n3:'Descargar',h1:'Tu trackpad puede sentir tu pulso',lead:'Apoya la yema de un dedo en tu MacBook y Trackheart encuentra tu frecuencia cardíaca. Nada que ponerse, nada que conectar.',btn:'Descargar para Mac',needs:'Gratis para uso no comercial. Requiere macOS 15 y un trackpad Force Touch.',sim:'La lectura que ves aquí es simulada. Por curiosidad, no para uso médico.',bpm:'LPM',press:'Presión del dedo',grams:'28 g',curious:'Por curiosidad, no para uso médico',by:'Creado por Omar Hamama',bio:'Soy especialista en innovación en Fadaat Media, con nivel sénior en desarrollo y arquitectura de soluciones. Diseño y construyo plataformas digitales de principio a fin, como sistemas de VOD, soluciones DMCA y de protección de contenidos, y sistemas de monitorización de medios en tiempo real. También gestiono operaciones publicitarias, desde los ad stacks y los informes de ingresos hasta la publicidad programática y en vídeo, y creo automatizaciones que agilizan el trabajo. Trabajo de forma práctica con infraestructura en la nube e IA, y hablo con fluidez árabe, francés e inglés.',
-h2a:'Un latido es demasiado débil para verlo. Cuarenta segundos de latidos destacan.',a1:'Con cada latido, la yema del dedo se hincha un poco y toca algo más el trackpad. Trackheart mide ese contacto unas 125 veces por segundo.',a2:'Un solo latido es menor que el ruido del propio sensor. Sumados, los latidos forman un ritmo que sobresale del ruido. Mueve el control para verlo.',a3:'La app solo muestra un número cuando el ritmo es claro y estable. Si no, te dice que no lo ha encontrado.',secs:'Segundos de escucha',simsig:'Señal simulada con un pulso de 72 latidos por minuto.',
-h2b:'Apoya un dedo, relaja la mano y espera',t1:'Primeros 20 segundos',b1:'Toca el trackpad con la yema de un dedo, lo más suave que puedas, y no te muevas. Si te mueves, la lectura empieza de nuevo.',t2:'De 20 a 40 segundos',b2:'Aparece tu frecuencia cardíaca y se actualiza mientras el dedo siga apoyado. Si no aparece nada, relaja la mano o prueba con otro dedo. Cada latido hace sonar un acorde suave, que puedes desactivar.',
-h2c:'Sigue el idioma de tu Mac',h3d:'lecturas enviadas a ningún sitio',d1:'Tu pulso se queda en tu Mac. La app nunca usa la red y no pide cuenta.',h2g:'Guarda un historial, si quieres',g1:'El guardado está desactivado hasta que lo actives. Después, cada lectura se guarda con su fecha, la frecuencia media y su duración.',g2:'Exporta todo como archivo CSV para Numbers o Excel, o elimínalo, cuando quieras.',g3:'¿Compartes el Mac? Añade un nombre por persona. Cada una tiene su propio historial y decide si quiere guardarlo.',who:'Faten',smp:'Las lecturas que ves aquí son ejemplos.',save:'Guardar mis lecturas',
-h2e:'Instalar Trackheart',i1:'Abre Trackheart.dmg y arrastra Trackheart a Aplicaciones.',i2:'Abre la app. macOS la bloquea la primera vez porque Apple no la ha notarizado.',i3:'Ve a Ajustes del Sistema > Privacidad y seguridad y haz clic en Abrir igualmente.',h3f:'Antes de descargar',q1:'Necesitas',r1:'macOS 15 o posterior, y el trackpad integrado de un MacBook Air o MacBook Pro, o un Magic Trackpad 2 o posterior.',q2:'Probado en',r2:'Un solo Mac por ahora, un MacBook Pro M1 Max.',q3:'Precisión',r3:'Aún no se ha comparado con un pulsómetro. Los pulsos lentos, de unos 50 latidos por minuto, se le escapan a menudo.',q4:'No es médico',r4:'No lo uses para tomar decisiones sobre tu salud.',q5:'Licencia',r5:'Gratis para uso personal y otros usos no comerciales. El uso comercial requiere permiso:',lic:'Leer la licencia',src:'Código fuente',s:['Solo ruido por ahora','Un ritmo cerca de 72, aún no claro','Ritmo claro en 72'],x:'Latidos por minuto'},
-de:{n1:'So funktioniert es',n2:'Puls messen',n3:'Laden',h1:'Dein Trackpad kann deinen Puls fühlen',lead:'Leg eine Fingerspitze auf dein MacBook, und Trackheart findet deine Herzfrequenz. Nichts zum Anlegen, nichts zum Anschließen.',btn:'Für Mac laden',needs:'Kostenlos für nichtkommerzielle Nutzung. Benötigt macOS 15 und ein Force Touch-Trackpad.',sim:'Die Messung hier ist simuliert. Aus Neugier, nicht für medizinische Zwecke.',bpm:'BPM',press:'Fingerdruck',grams:'28 g',curious:'Aus Neugier, nicht für medizinische Zwecke',by:'Erstellt von Omar Hamama',bio:'Ich bin Innovation Specialist bei Fadaat Media, mit Kenntnissen auf Senior-Niveau in Entwicklung und Lösungsarchitektur. Ich konzipiere und baue digitale Plattformen von Anfang bis Ende, darunter VOD-Systeme, Lösungen für DMCA und Inhaltsschutz sowie Systeme zur Medienbeobachtung in Echtzeit. Außerdem leite ich den Anzeigenbetrieb, von Ad-Stacks und Umsatzberichten bis zu programmatischer Werbung und Videowerbung, und baue Automatisierungen, die Abläufe beschleunigen. Ich arbeite praktisch mit Cloud-Infrastruktur und KI und spreche fließend Arabisch, Französisch und Englisch.',
-h2a:'Ein Schlag ist zu schwach, um ihn zu sehen. Vierzig Sekunden davon stechen heraus.',a1:'Bei jedem Herzschlag schwillt die Fingerspitze leicht an und berührt etwas mehr vom Trackpad. Trackheart misst diese Fläche etwa 125-mal pro Sekunde.',a2:'Ein einzelner Schlag ist kleiner als das Rauschen des Sensors. Zusammengezählt ergeben die Schläge einen Rhythmus, der sich vom Rauschen abhebt. Zieh am Regler, um es zu sehen.',a3:'Die App zeigt nur dann eine Zahl, wenn der Rhythmus klar und stabil ist. Sonst sagt sie dir, dass sie keinen gefunden hat.',secs:'Sekunden Messzeit',simsig:'Simuliertes Signal mit einem Puls von 72 Schlägen pro Minute.',
-h2b:'Finger auflegen, Hand entspannen, warten',t1:'Erste 20 Sekunden',b1:'Berühre das Trackpad so leicht wie möglich mit einer Fingerspitze und halte still. Bei Bewegung beginnt die Messung von vorn.',t2:'20 bis 40 Sekunden',b2:'Deine Herzfrequenz erscheint und wird aktualisiert, solange der Finger liegen bleibt. Wenn nichts erscheint, entspanne die Hand oder nimm einen anderen Finger. Jeder Schlag spielt einen sanften Akkord, den du ausschalten kannst.',
-h2c:'Sie folgt der Sprache deines Mac',h3d:'Messwerte werden verschickt',d1:'Dein Puls bleibt auf deinem Mac. Die App nutzt nie das Netzwerk und braucht kein Konto.',h2g:'Behalte einen Verlauf, wenn du möchtest',g1:'Das Sichern ist aus, bis du es einschaltest. Danach wird jede Messung mit Datum, durchschnittlicher Herzfrequenz und Dauer gesichert.',g2:'Exportiere alles als CSV-Datei für Numbers oder Excel oder lösche es, wann immer du willst.',g3:'Teilt ihr euch einen Mac? Füge für jede Person einen Namen hinzu. Alle haben ihren eigenen Verlauf und entscheiden selbst, ob er gesichert wird.',who:'Faten',smp:'Die Messwerte hier sind Beispiele.',save:'Meine Messwerte sichern',
-h2e:'Trackheart installieren',i1:'Öffne Trackheart.dmg und zieh Trackheart in den Ordner „Programme“.',i2:'Öffne die App. macOS blockiert sie beim ersten Mal, weil Apple sie nicht notarisiert hat.',i3:'Öffne Systemeinstellungen > Datenschutz & Sicherheit und klicke auf „Dennoch öffnen“.',h3f:'Vor dem Laden',q1:'Du brauchst',r1:'macOS 15 oder neuer und das eingebaute Trackpad eines MacBook Air oder MacBook Pro oder ein Magic Trackpad 2 oder neuer.',q2:'Getestet auf',r2:'Bisher einem Mac, einem MacBook Pro mit M1 Max.',q3:'Genauigkeit',r3:'Noch nicht mit einem Pulsmesser verglichen. Ein langsamer Puls um 50 Schläge pro Minute wird oft nicht erkannt.',q4:'Nicht medizinisch',r4:'Triff damit keine Entscheidungen über deine Gesundheit.',q5:'Lizenz',r5:'Kostenlos für private und andere nichtkommerzielle Nutzung. Kommerzielle Nutzung braucht eine Genehmigung:',lic:'Lizenz lesen',src:'Quellcode',s:['Bisher nur Rauschen','Ein Rhythmus um 72, noch nicht klar','Klarer Rhythmus bei 72'],x:'Schläge pro Minute'},
-tr:{n1:'Nasıl çalışır',n2:'Nabız ölçme',n3:'İndir',h1:'İzleme dörtgenin nabzını hissedebilir',lead:'Parmak ucunu MacBook’una koy, Trackheart kalp atış hızını bulsun. Takılacak ya da bağlanacak bir şey yok.',btn:'Mac için indir',needs:'Ticari olmayan kullanım için ücretsiz. macOS 15 ve Force Touch izleme dörtgeni gerekir.',sim:'Buradaki ölçüm simülasyondur. Merak için, tıbbi kullanım için değil.',bpm:'atım/dk',press:'Parmak basıncı',grams:'28 g',curious:'Merak için, tıbbi kullanım için değil',by:'Hazırlayan: Omar Hamama',bio:'Fadaat Media’da inovasyon uzmanıyım, yazılım geliştirme ve çözüm mimarisinde kıdemli düzeyde beceriye sahibim. VOD sistemleri, DMCA ve içerik koruma çözümleri ile gerçek zamanlı medya izleme sistemleri dahil, dijital platformları baştan sona tasarlayıp geliştiriyorum. Reklam altyapısı ve gelir raporlarından programatik ve video reklamlara kadar reklam operasyonlarını da yönetiyor, iş akışlarını hızlandıran otomasyonlar kuruyorum. Bulut altyapısı ve yapay zekâyla uygulamalı olarak çalışıyorum. Arapça, Fransızca ve İngilizceyi akıcı konuşuyorum.',
-h2a:'Tek bir atım görülemeyecek kadar zayıf. Kırk saniyelik atımlar ise belirgin.',a1:'Her kalp atışında parmak ucun hafifçe şişer ve izleme dörtgenine biraz daha fazla değer. Trackheart bu temas alanını saniyede yaklaşık 125 kez ölçer.',a2:'Tek bir atım, sensörün kendi gürültüsünden küçüktür. Atımlar toplandığında gürültünün üstüne çıkan bir ritim oluşur. Görmek için kaydırıcıyı sürükle.',a3:'Uygulama yalnızca ritim net ve kararlıysa bir sayı gösterir. Değilse ritim bulamadığını söyler.',secs:'Dinleme süresi (saniye)',simsig:'Dakikada 72 atımlık nabız içeren simülasyon sinyali.',
-h2b:'Parmağını koy, elini gevşet ve bekle',t1:'İlk 20 saniye',b1:'İzleme dörtgenine tek parmak ucunla olabildiğince hafif dokun ve kıpırdama. Hareket edersen ölçüm baştan başlar.',t2:'20 ile 40 saniye arası',b2:'Kalp atış hızın görünür ve parmağın yerinde kaldıkça güncellenir. Bir şey çıkmazsa elini gevşet ya da başka bir parmak dene. Her atımda yumuşak bir akor çalar, istersen kapatabilirsin.',
-h2c:'Mac’inin dilini kullanır',h3d:'ölçüm başka yere gönderilir',d1:'Nabzın Mac’inde kalır. Uygulama ağı hiç kullanmaz ve hesap istemez.',h2g:'İstersen geçmişini sakla',g1:'Sen açana kadar kaydetme kapalıdır. Açtıktan sonra her ölçüm tarihi, ortalama kalp atış hızı ve süresiyle saklanır.',g2:'Tümünü Numbers veya Excel için CSV dosyası olarak dışa aktar ya da istediğin zaman sil.',g3:'Mac’i paylaşıyor musunuz? Her kişi için bir ad ekle. Herkesin kendi geçmişi olur ve saklanıp saklanmayacağına kendisi karar verir.',who:'Faten',smp:'Buradaki ölçümler örnektir.',save:'Ölçümlerimi kaydet',
-h2e:'Trackheart’ı yükle',i1:'Trackheart.dmg dosyasını aç ve Trackheart’ı Uygulamalar klasörüne sürükle.',i2:'Uygulamayı aç. Apple onaylamadığı için macOS ilk seferde engeller.',i3:'Sistem Ayarları > Gizlilik ve Güvenlik bölümüne git ve Yine de Aç’ı tıkla.',h3f:'İndirmeden önce',q1:'Gerekenler',r1:'macOS 15 veya sonrası ile MacBook Air ya da MacBook Pro’nun yerleşik izleme dörtgeni veya Magic Trackpad 2 ya da sonrası.',q2:'Denendiği Mac',r2:'Şimdilik tek bir Mac: M1 Max MacBook Pro.',q3:'Doğruluk',r3:'Henüz bir nabız ölçerle karşılaştırılmadı. Dakikada 50 civarındaki yavaş nabızları çoğu zaman bulamaz.',q4:'Tıbbi değil',r4:'Sağlığınla ilgili kararlar için kullanma.',q5:'Lisans',r5:'Kişisel ve ticari olmayan diğer kullanımlar için ücretsiz. Ticari kullanım için izin gerekir:',lic:'Lisansı oku',src:'Kaynak kod',s:['Şimdilik yalnızca gürültü','72 civarında bir ritim, henüz net değil','72’de net ritim'],x:'Dakikadaki atım sayısı'}};
-// English is the text in the page itself.
-const E={s:['Only noise so far','A rhythm near 72, not clear yet','Clear rhythm at 72'],x:'Beats per minute'};
-const els=[...document.querySelectorAll('[data-t]')]; for(const e of els)E[e.dataset.t]??=e.textContent;
-T.en=E; for(const k in L)T[k].reading=L[k][1];
-let t=E;
+const t={"bpm": "BPM", "s": ["Only noise so far", "A rhythm near 72, not clear yet", "Clear rhythm at 72"], "x": "Beats per minute"};
 
-$('lang').innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
-$('talk').innerHTML=Object.entries(L).map(([k,v])=>`<button type="button" data-l="${k}" lang="${k}">${v[1]}<span>${v[0]}</span></button>`).join('');
 $('keys').innerHTML=[[24,48],[80,48],[136,48],[192,62],[262,196],[466,62],[536,48],[592,84]].map(([x,w])=>`<rect x="${x}" y="72" width="${w}" height="46" rx="7"/>`).join('');
 
 // How strong each rate is in the first n seconds of a made-up signal: a small pulse at 72 under noise.
@@ -318,18 +303,18 @@ const draw=()=>{
 };
 $('secs').addEventListener('input',draw);
 
-const rows=k=>{const day=new Intl.DateTimeFormat(k+'-u-nu-latn',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),sec=new Intl.NumberFormat(k+'-u-nu-latn',{style:'unit',unit:'second',unitDisplay:'short'});
- $('rows').innerHTML=[[68,17,8,12,42],[74,16,21,40,35],[71,16,7,55,51],[82,15,18,20,28],[69,14,8,5,46]].map(([b,d,h,m,n])=>`<li><b>${b} ${t.bpm}</b>${day.format(new Date(2026,11,d,h,m))}<span>${sec.format(n)}</span></li>`).join('')};
-const setLang=k=>{t=T[k];const h=document.documentElement;h.lang=k;h.dir=k==='ar'?'rtl':'ltr';for(const e of els)e.textContent=t[e.dataset.t];$('lang').value=k;for(const b of $('talk').children)b.setAttribute('aria-pressed',b.dataset.l===k);rows(k);$('win').setAttribute('aria-label','Trackheart: 72 '+t.bpm);draw()};
-const choose=k=>{setLang(k);try{localStorage.setItem('trackheart-lang',k)}catch{}};
-$('lang').addEventListener('change',e=>choose(e.target.value));
-$('talk').addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(b.dataset.l)});
+const k=document.documentElement.lang,day=new Intl.DateTimeFormat(k+'-u-nu-latn',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),sec=new Intl.NumberFormat(k+'-u-nu-latn',{style:'unit',unit:'second',unitDisplay:'short'});
+$('rows').innerHTML=[[68,17,8,12,42],[74,16,21,40,35],[71,16,7,55,51],[82,15,18,20,28],[69,14,8,5,46]].map(([b,d,h,m,n])=>`<li><b>${b} ${t.bpm}</b>${day.format(new Date(2026,11,d,h,m))}<span>${sec.format(n)}</span></li>`).join('');
+
+// Each language is a page of its own. Remember the one the visitor picks.
+const pick=l=>{try{localStorage.setItem('trackheart-lang',l)}catch{}},menu=$('lang'),here=menu.value;
+menu.addEventListener('change',()=>{pick(menu.selectedOptions[0].lang);location.href=menu.value});
+addEventListener('pageshow',()=>{menu.value=here});
+document.addEventListener('click',e=>{const a=e.target.closest('.talk a');if(a)pick(a.lang)});
 // The card with the maker's introduction.
 const me=$('me');
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#me"]')){e.preventDefault();me.open=true;me.scrollIntoView({block:'center'})}else if(!me.contains(e.target))me.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')me.open=false});
-let first;try{first=localStorage.getItem('trackheart-lang')}catch{}
-setLang(L[first]?first:navigator.languages.map(l=>l.slice(0,2)).find(l=>L[l])||'en');
 const ro=new ResizeObserver(draw);ro.observe($('chart'));
 
 // The app window's moving trace.

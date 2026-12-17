@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<!-- Made by Design/site/build.py. Edit page.html there. -->
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Trackheart pour Mac : votre pouls lu par le trackpad</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Posez un doigt sur le trackpad de votre MacBook et Trackheart affiche votre pouls. Gratuit pour un usage non commercial, dès macOS 15. Non médical.">
+<meta name="author" content="Omar Hamama">
+<meta name="theme-color" content="#d91a38">
+<link rel="canonical" href="https://trackheart.github.io/fr/">
+<link rel="alternate" hreflang="en" href="https://trackheart.github.io/">
+<link rel="alternate" hreflang="ar" href="https://trackheart.github.io/ar/">
+<link rel="alternate" hreflang="fr" href="https://trackheart.github.io/fr/">
+<link rel="alternate" hreflang="es" href="https://trackheart.github.io/es/">
+<link rel="alternate" hreflang="de" href="https://trackheart.github.io/de/">
+<link rel="alternate" hreflang="tr" href="https://trackheart.github.io/tr/">
+<link rel="alternate" hreflang="x-default" href="https://trackheart.github.io/">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trackheart">
+<meta property="og:title" content="Trackheart pour Mac : votre pouls lu par le trackpad">
+<meta property="og:description" content="Posez un doigt sur le trackpad de votre MacBook et Trackheart affiche votre pouls. Gratuit pour un usage non commercial, dès macOS 15. Non médical.">
+<meta property="og:url" content="https://trackheart.github.io/fr/">
+<meta property="og:image" content="https://trackheart.github.io/fr/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un doigt sur le trackpad d’un MacBook, entouré d’anneaux rouges, avec les mots : Votre trackpad peut sentir votre pouls.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trackheart pour Mac : votre pouls lu par le trackpad">
+<meta name="twitter:description" content="Posez un doigt sur le trackpad de votre MacBook et Trackheart affiche votre pouls. Gratuit pour un usage non commercial, dès macOS 15. Non médical.">
+<meta name="twitter:image" content="https://trackheart.github.io/fr/og.png">
+<meta name="twitter:image:alt" content="Un doigt sur le trackpad d’un MacBook, entouré d’anneaux rouges, avec les mots : Votre trackpad peut sentir votre pouls.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Trackheart", "description": "Posez un doigt sur le trackpad de votre MacBook et Trackheart affiche votre pouls. Gratuit pour un usage non commercial, dès macOS 15. Non médical.", "url": "https://trackheart.github.io/fr/", "image": "https://trackheart.github.io/fr/og.png", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 15 or later", "downloadUrl": "https://github.com/omarhamama/Trackheart/releases/latest/download/Trackheart.dmg", "license": "https://polyformproject.org/licenses/noncommercial/1.0.0", "inLanguage": ["en", "ar", "fr", "es", "de", "tr"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Omar Hamama", "url": "https://github.com/omarhamama"}, "sameAs": ["https://github.com/omarhamama/Trackheart", "https://www.facebook.com/profile.php?id=61597902232674"]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--red:light-dark(#d91a38,#b8122c);--deep:light-dark(#4a0714,#33050e);--bg:light-dark(#fff,#160a0c);--ink:light-dark(#22080d,#fdeeee);--soft:light-dark(#6d4a50,#d0aeb3);--line:light-dark(#ecd5d8,#43242a);--hot:light-dark(#d91a38,#ff6270)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+h1,h2{font-weight:600;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,56px)}h2{font-size:clamp(30px,3.6vw,44px)}
+p{max-width:62ch;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px,calc(50vw - 600px))}
+.red{background:var(--red);color:#fff}.deep{background:var(--deep);color:#fff}
+small{font-size:14px;line-height:1.45}
+
+header{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding:18px max(5vw,16px,calc(50vw - 600px)) 0}
+header a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+header a:hover{text-decoration:underline;text-underline-offset:4px}
+.brand{font-weight:600;font-size:20px;gap:10px;margin-inline-end:auto}
+.brand svg{width:34px;height:34px}
+select{font:inherit;font-size:16px;color:#fff;background:#0003;border:0;border-radius:10px;height:44px;padding:0 12px}
+option{color:#22080d;background:#fff}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);padding-block:clamp(28px,4vw,56px) 0;align-items:end;overflow:clip}
+.pitch{display:grid;gap:22px;justify-items:start;align-self:center;padding-bottom:clamp(28px,5vw,72px)}
+.pitch p{font-size:19px;max-width:38ch}
+.get{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:14px;background:#fff;color:#a80f29;font-weight:600;font-size:18px;text-decoration:none}
+.get:hover{background:#ffe5e5}
+
+.scene{position:relative}
+.scene>svg{display:block;width:100%;margin-top:-13%}
+.win{position:relative;z-index:1;width:min(86%,460px);margin-inline:auto;border-radius:14px;background:#272928;color:#e2e2e2;box-shadow:0 0 0 1px #0006,0 24px 50px #3a000a80;padding:0 20px 14px;font-size:13px}
+.bar{display:flex;align-items:center;height:32px;margin-inline:-8px;gap:7px;direction:ltr}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i+i{background:#febc2e}.bar i+i+i{background:#28c840}
+.bar b{flex:1;padding-left:8px;font-weight:600;color:#c4c4c4}.bar svg{width:17px;height:17px}
+.rate{display:flex;align-items:center;gap:20px;padding-block:8px 14px}
+.rate svg{width:58px;height:58px;flex:none;animation:beat .8333s infinite}
+.rate strong{font-size:58px;line-height:1;font-weight:600;color:#fff;margin-inline-end:8px}
+.rate span{color:#a9a9a9;font-size:15px}
+.rate p{color:#b5b5b5;font-size:14px}
+.wave{display:block;width:100%;height:96px;border-radius:10px;background:#303231}
+.press{display:flex;justify-content:space-between;color:#b5b5b5;padding-block:14px 7px}
+.gauge{position:relative;height:7px;border-radius:4px;background:#3e403f}
+.gauge i{position:absolute;inset-inline-start:3%;width:47%;height:100%;border-radius:4px;background:#8a4642}
+.gauge b{position:absolute;inset-inline-start:15%;top:-5px;width:4px;height:17px;border-radius:2px;background:#eee}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#9c9c9c;padding-top:16px}
+.ridge{animation:ridge .8333s infinite}.ridge+.ridge{animation-delay:.07s}.ridge+.ridge+.ridge{animation-delay:.14s}
+@keyframes beat{0%,45%,100%{transform:none}14%{transform:scale(1.1)}}
+@keyframes ridge{0%,70%,100%{opacity:.35}18%{opacity:1}}
+
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
+.why>div:first-child{display:grid;gap:20px}
+.lab{display:grid;gap:14px}
+.lab output{font-weight:600;font-size:22px;color:var(--hot)}
+.lab svg{display:block;width:100%;height:300px;direction:ltr}
+.lab text{fill:var(--soft);font-size:14px}
+.lab label{display:flex;justify-content:space-between;font-weight:500}
+.lab small,.note{color:var(--soft)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor:pointer}
+
+.take{display:grid;gap:clamp(28px,4vw,52px)}
+.time{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.time i{height:18px;background:#ffffff3d}.time i:first-child{border-start-start-radius:9px;border-end-start-radius:9px}.time i:last-of-type{background:#ff5a66;border-start-end-radius:9px;border-end-end-radius:9px}
+.steps{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.steps li{display:grid;gap:6px;align-content:start;padding-inline-end:20px}
+.steps b{font-size:clamp(26px,3vw,36px);font-weight:600;line-height:1.15}
+
+.pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px)}
+.pair>div{display:grid;gap:22px;align-content:start}
+.talk{display:grid}
+.talk a{text-decoration:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;min-height:56px;padding:6px 0;border-bottom:1px solid var(--line);font-size:20px}
+.talk a span{font-size:15px;color:var(--soft)}
+.talk a:hover,.talk [aria-current]{color:var(--hot)}
+.zero{font-size:clamp(88px,12vw,150px);font-weight:600;line-height:.85;color:var(--hot)}
+
+.down{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.down>div{display:grid;gap:24px;align-content:start;justify-items:start}
+.down ol{padding-inline-start:1.3em;display:grid;gap:12px}
+dl{display:grid;width:100%}
+dl div{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:4px 18px;padding-block:13px;border-top:1px solid #ffffff4d}
+dt{font-weight:600}
+h3{font-size:22px;font-weight:600}
+footer{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:20px max(5vw,16px,calc(50vw - 600px)) 28px}
+footer a,.me summary{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+.me{position:relative;margin-inline-end:auto}
+.me summary{cursor:pointer;list-style:none}
+.me summary::-webkit-details-marker{display:none}
+.me div{position:absolute;bottom:calc(100% + 6px);inset-inline-start:0;width:min(440px,90vw);padding:18px 20px 8px;border-radius:14px;background:#fff;color:#22080d;box-shadow:0 12px 40px #0005}
+.me p{margin-top:6px;font-size:15px;line-height:1.5}
+
+[dir=rtl] :is(h1,h2){line-height:1.3}
+.win em{font-style:normal;display:inline-flex;align-items:center;gap:6px;color:#c4c4c4;border:1px solid #ffffff2b;border-radius:7px;padding:2px 9px 2px 7px;margin-inline-end:4px}
+.win em svg{width:16px;height:16px;animation:none}.win em::after{content:'';width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.log em{margin-bottom:14px}
+.log{width:min(100%,520px);justify-self:end;padding:18px 20px 10px;box-shadow:0 0 0 1px #0003,0 18px 40px #3a000a33;font-size:15px}
+.log>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px}
+.log>div i{flex:none;width:44px;height:26px;border-radius:13px;background:#ef5350;position:relative}
+.log>div i::after{content:'';position:absolute;inset-inline-end:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.log ul{list-style:none}
+.log li{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;gap:10px;padding-block:9px;border-top:1px solid #ffffff1f;font-variant-numeric:tabular-nums}
+.log li b{color:#fff;font-weight:600}.log li span{color:#a9a9a9}
+.tint{background:light-dark(#fdeef0,#230f13)}
+@media(max-width:820px){.log{justify-self:stretch;width:100%}.hero,.why,.pair,.down{grid-template-columns:minmax(0,1fr)}.pitch{padding-bottom:8px}header nav{display:none}.lab svg{height:240px}}
+@media(min-width:821px){header nav{display:flex;gap:26px}}
+@media(max-width:460px){.win{width:100%;padding-inline:16px}dl div{grid-template-columns:minmax(0,1fr)}.rate{gap:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.ridge{opacity:.8}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="core" d="M512 310C501 309 494 298 484 292C474 286 464 282 453 279C442 276 431 275 419 275C408 275 397 276 386 279C375 282 365 286 355 291C345 297 336 304 328 311C319 319 312 328 306 337C301 347 296 357 293 368C289 379 287 390 287 401C286 413 287 424 290 435C292 446 296 456 301 466C306 476 313 486 320 494C328 503 336 510 344 518C352 526 360 534 368 542C376 550 383 558 391 566C399 574 407 582 415 590C423 598 431 606 439 614C447 622 455 630 463 638C471 646 479 654 487 662C495 669 501 683 512 683C523 683 529 669 537 662C545 654 553 646 561 638C569 630 577 622 585 614C593 606 601 598 609 590C617 582 625 574 633 566C641 558 648 550 656 542C664 534 672 526 680 518C688 510 696 503 704 494C711 486 718 476 723 466C728 456 732 446 734 435C737 424 738 413 737 401C737 390 735 379 731 368C728 357 723 347 718 337C712 328 705 319 696 311C688 304 679 297 669 291C659 286 649 282 638 279C627 276 616 275 605 275C593 275 582 276 571 279C560 282 550 286 540 292C530 298 523 309 512 310Z"/><g id="mark" fill="#fff"><use href="#core"/><path d="M433 225C419 224 405 225 392 227C378 229 365 232 352 237C339 243 327 249 316 257C304 264 294 273 285 284C276 294 267 305 261 317C254 329 248 341 245 354C241 367 238 381 237 395C236 408 237 422 239 436C241 449 245 462 250 475C255 488 262 500 270 511C278 522 287 532 297 542C306 552 316 561 326 571C335 581 345 590 355 600C364 610 374 620 384 629C394 639 403 649 413 658C423 668 432 678 442 687C452 697 461 707 471 716C481 726 490 736 500 745C510 755 523 747 532 737C542 727 552 718 561 708C571 698 581 689 590 679C600 669 610 660 620 650C629 640 639 630 649 621C658 611 668 601 678 592M774 475C781 456 786 436 787 415C788 395 785 374 780 355C774 335 764 316 752 300C740 283 725 268 708 257C691 245 672 236 653 231C633 226 612 224 591 225M354 182C328 190 303 202 281 217C259 233 240 253 225 275C210 298 199 323 192 349C185 375 183 402 186 429C188 456 196 482 207 507C219 531 235 553 254 573M769 574C788 555 804 533 816 509C828 484 835 458 838 431C841 404 839 377 832 351C826 325 815 300 800 277C785 255 766 235 744 219C723 203 698 190 672 183" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/></g>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eceef1"/><stop offset="1" stop-color="#c3c6cc"/></linearGradient>
+<linearGradient id="pad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dfe2e6"/><stop offset="1" stop-color="#cfd2d7"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#e0a27f"/><stop offset="1" stop-color="#c47f5e"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ef5350" stop-opacity="0"/><stop offset=".35" stop-color="#ef5350"/></linearGradient>
+<clipPath id="finger"><path d="M-47 8C-47-64 47-64 47 8C47 60 54 110 56 300H-56C-54 110-47 60-47 8Z"/></clipPath></defs></svg>
+
+<div class="red">
+<header>
+<a class="brand" href="#top" id="top"><svg viewBox="190 170 644 660" aria-hidden="true"><use href="#mark"/></svg>Trackheart</a>
+<nav><a href="#how">Fonctionnement</a><a href="#use">Prendre une mesure</a><a href="#get">Télécharger</a></nav>
+<select id="lang" aria-label="Langue"><option value="../" lang="en">English</option><option value="../ar/" lang="ar">العربية</option><option value="../fr/" lang="fr" selected>Français</option><option value="../es/" lang="es">Español</option><option value="../de/" lang="de">Deutsch</option><option value="../tr/" lang="tr">Türkçe</option></select>
+</header>
+<section class="band hero">
+<div class="pitch">
+<h1>Votre trackpad peut sentir votre pouls</h1>
+<p>Posez le bout d’un doigt sur votre MacBook et Trackheart trouve votre fréquence cardiaque. Rien à porter, rien à brancher.</p>
+<a class="get" href="https://github.com/omarhamama/Trackheart/releases/latest/download/Trackheart.dmg">Télécharger pour Mac</a>
+<small>Gratuit pour un usage non commercial. Nécessite macOS 15 et un trackpad Force Touch.</small>
+<small>La mesure affichée ici est simulée. Par curiosité, pas pour un usage médical.</small>
+</div>
+<div class="scene">
+<div class="win" role="img" aria-label="Trackheart: 72 BPM" id="win">
+<div class="bar"><i></i><i></i><i></i><b>Trackheart</b><em><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><circle cx="10" cy="8" r="2.5"/><path d="M5.2 15.6C6.6 12.6 13.4 12.6 14.8 15.6"/></svg><span>Faten</span></em><svg viewBox="0 0 20 20" fill="none" stroke="#b5b5b5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 10A7 7 0 1 0 5.6 4.7M3 3.6V7H6.4M10 6V10.3L12.8 12"/></svg></div>
+<div class="rate"><svg viewBox="280 262 464 440"><use href="#core" fill="#ef5350"/></svg><div><strong>72</strong><span>BPM</span><p>Lecture de votre pouls</p></div></div>
+<svg class="wave" viewBox="0 0 400 96" preserveAspectRatio="none"><path id="wave" fill="none" stroke="url(#fade)" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+<div class="press"><span>Pression du doigt</span><span>28 g</span></div>
+<div class="gauge"><i></i><b></b></div>
+<div class="foot"><span>Par curiosité, pas pour un usage médical</span><span>Créé par Omar Hamama</span></div>
+</div>
+<svg viewBox="0 0 700 400" aria-hidden="true">
+<path d="M0 400V44Q0 12 32 12H668Q700 12 700 44V400Z" fill="url(#metal)"/><path d="M1 400V44Q1 13 32 13H668Q699 13 699 44V400" fill="none" stroke="#fff" stroke-width="2"/>
+<g fill="#202124" id="keys"></g>
+<rect x="118" y="142" width="464" height="300" rx="16" fill="url(#pad)" stroke="#a9adb4" stroke-width="2"/><path d="M120 420V158Q120 144 134 144H566Q580 144 580 158" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+<g transform="translate(352 262) rotate(-13)">
+<g fill="none" stroke="#d91a38" stroke-width="9" stroke-linecap="round"><path class="ridge" d="M-66 34A72 72 0 0 1-18-66M14-67A72 72 0 0 1 68 28"/><path class="ridge" d="M-88 26A91 91 0 0 1-40-82M-8-90A91 91 0 0 1 88 18"/><path class="ridge" d="M-109 14A110 110 0 0 1-62-91M20-108A110 110 0 0 1 108-14"/></g>
+<path d="M-47 8C-47-64 47-64 47 8C47 60 54 110 56 300H-56C-54 110-47 60-47 8Z" fill="#5b5f68" opacity=".35" transform="translate(-13 9)"/>
+<g clip-path="url(#finger)"><rect x="-60" y="-60" width="120" height="360" fill="url(#skin)"/><path d="M20-60C34 0 30 90 34 300H70V-60Z" fill="#a9644a" opacity=".45"/>
+<path d="M-27-4C-27-46 27-46 27-4L24 26C22 40-22 40-24 26Z" fill="#f3c9b3"/><path d="M-27-4C-27-46 27-46 27-4C22-30-22-30-27-4Z" fill="#fff" opacity=".75"/><path d="M-18 0Q-17-18-9-22" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>
+<path d="M-28 106Q0 114 28 106M-31 118Q0 127 31 118M-24 130Q0 137 24 130" stroke="#9a5a40" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55"/></g></g>
+</svg>
+</div>
+</section>
+</div>
+
+<main>
+<section class="band why" id="how">
+<div>
+<h2>Un battement est trop faible pour être vu. Quarante secondes de battements ressortent.</h2>
+<p>À chaque battement, le bout du doigt gonfle légèrement et touche un peu plus le trackpad. Trackheart mesure ce contact environ 125 fois par seconde.</p>
+<p>Un seul battement est plus petit que le bruit du capteur. Additionnés, les battements forment un rythme qui sort du bruit. Déplacez le curseur pour le voir.</p>
+<p>L’app n’affiche un nombre que si le rythme est net et stable. Sinon, elle vous dit qu’elle ne l’a pas trouvé.</p>
+</div>
+<div class="lab">
+<output id="say" for="secs"></output>
+<svg id="chart" role="img" aria-labelledby="say"></svg>
+<label for="secs"><span>Secondes d’écoute</span><span id="n">12</span></label>
+<input type="range" id="secs" min="5" max="40" value="12">
+<small>Signal simulé avec un pouls de 72 battements par minute.</small>
+</div>
+</section>
+
+<section class="band deep take" id="use">
+<h2>Posez un doigt, détendez la main et attendez</h2>
+<div>
+<div class="time" aria-hidden="true"><i></i><i></i></div>
+<ol class="steps" style="margin-top:22px">
+<li><b>20 premières secondes</b><p>Touchez le trackpad le plus légèrement possible du bout d’un doigt, sans bouger. Tout mouvement relance la mesure.</p></li>
+<li><b>De 20 à 40 secondes</b><p>Votre fréquence cardiaque s’affiche et se met à jour tant que le doigt reste posé. Si rien n’apparaît, détendez la main ou changez de doigt. Chaque battement joue un accord doux, que vous pouvez couper.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="band why" id="history">
+<div>
+<h2>Gardez un historique, si vous le voulez</h2>
+<p>L’enregistrement est désactivé tant que vous ne l’activez pas. Ensuite, chaque mesure est conservée avec sa date, la fréquence moyenne et sa durée.</p>
+<p>Exportez le tout en fichier CSV pour Numbers ou Excel, ou supprimez-le, quand vous voulez.</p>
+<p>Vous partagez un Mac ? Ajoutez un nom par personne. Chacun a son propre historique et décide s’il veut l’enregistrer.</p>
+<small class="note">Les mesures affichées ici sont des exemples.</small>
+</div>
+<div class="win log"><em><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><circle cx="10" cy="8" r="2.5"/><path d="M5.2 15.6C6.6 12.6 13.4 12.6 14.8 15.6"/></svg><span>Faten</span></em><div><span>Enregistrer mes mesures</span><i></i></div><ul id="rows"></ul></div>
+</section>
+
+<section class="band pair tint" id="languages">
+<div>
+<h2>Elle suit la langue de votre Mac</h2>
+<div class="talk"><a href="../#languages" hreflang="en" lang="en">Reading your pulse<span>English</span></a><a href="../ar/#languages" hreflang="ar" lang="ar">تجري قراءة نبضك<span>العربية</span></a><a href="../fr/#languages" hreflang="fr" lang="fr" aria-current=page>Lecture de votre pouls<span>Français</span></a><a href="../es/#languages" hreflang="es" lang="es">Leyendo tu pulso<span>Español</span></a><a href="../de/#languages" hreflang="de" lang="de">Dein Puls wird gemessen<span>Deutsch</span></a><a href="../tr/#languages" hreflang="tr" lang="tr">Nabzın okunuyor<span>Türkçe</span></a></div>
+</div>
+<div>
+<div class="zero" aria-hidden="true">0</div>
+<h3>mesure envoyée où que ce soit</h3>
+<p>Votre pouls reste sur votre Mac. L’app n’utilise jamais le réseau et ne demande pas de compte.</p>
+</div>
+</section>
+</main>
+
+<div class="red">
+<section class="band down" id="get">
+<div>
+<h2>Installer Trackheart</h2>
+<ol>
+<li>Ouvrez Trackheart.dmg et glissez Trackheart dans Applications.</li>
+<li>Ouvrez l’app. macOS la bloque la première fois, car Apple ne l’a pas notariée.</li>
+<li>Allez dans Réglages Système &gt; Confidentialité et sécurité, puis cliquez sur Ouvrir quand même.</li>
+</ol>
+<a class="get" href="https://github.com/omarhamama/Trackheart/releases/latest/download/Trackheart.dmg">Télécharger pour Mac</a>
+</div>
+<div>
+<h3>Avant de télécharger</h3>
+<dl>
+<div><dt>Il vous faut</dt><dd>macOS 15 ou version ultérieure, et le trackpad intégré d’un MacBook Air ou MacBook Pro, ou un Magic Trackpad 2 ou plus récent.</dd></div>
+<div><dt>Testé sur</dt><dd>Un seul Mac pour l’instant, un MacBook Pro M1 Max.</dd></div>
+<div><dt>Précision</dt><dd>Pas encore comparée à un cardiofréquencemètre. Les pouls lents, autour de 50 battements par minute, échappent souvent à l’app.</dd></div>
+<div><dt>Non médical</dt><dd>Ne l’utilisez pas pour prendre des décisions sur votre santé.</dd></div>
+<div><dt>Licence</dt><dd><span>Gratuit pour un usage personnel ou tout autre usage non commercial. L’usage commercial nécessite une autorisation :</span> <a href="#me">Omar Hamama</a><br><a href="https://github.com/omarhamama/Trackheart/blob/main/LICENSE" hreflang="en">Lire la licence</a></dd></div>
+</dl>
+</div>
+</section>
+<footer><details class="me" id="me"><summary>Créé par Omar Hamama</summary><div><b>Omar Hamama</b><p>Je suis spécialiste de l’innovation chez Fadaat Media, avec un niveau senior en développement et en architecture de solutions. Je conçois et développe des plateformes numériques de bout en bout, notamment des systèmes de VOD, des solutions DMCA et de protection des contenus, et des systèmes de veille média en temps réel. Je gère aussi les opérations publicitaires, des ad stacks et du suivi des revenus à la publicité programmatique et vidéo, et je crée des automatisations qui accélèrent les processus. Je travaille concrètement avec l’infrastructure cloud et l’IA, et je parle couramment arabe, français et anglais.</p><a href="mailto:OmarHamamax@gmail.com" dir="ltr">OmarHamamax@gmail.com</a></div></details><a href="https://github.com/omarhamama/Trackheart">Code source</a></footer>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
+const t={"bpm": "BPM", "s": ["Seulement du bruit pour l’instant", "Un rythme vers 72, pas encore net", "Rythme net à 72"], "x": "Battements par minute"};
+
+$('keys').innerHTML=[[24,48],[80,48],[136,48],[192,62],[262,196],[466,62],[536,48],[592,84]].map(([x,w])=>`<rect x="${x}" y="72" width="${w}" height="46" rx="7"/>`).join('');
+
+// How strong each rate is in the first n seconds of a made-up signal: a small pulse at 72 under noise.
+const HZ=25, sig=[]; let seed=823576;
+const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+for(let i=0;i<40*HZ;i++){const w=2*Math.PI*1.2*i/HZ;sig.push(.34*Math.sin(w)+Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd()))}
+const strength=(bpm,n)=>{let a=0,b=0;for(let i=0;i<n;i++){const w=2*Math.PI*bpm/60*i/HZ;a+=sig[i]*Math.cos(w);b+=sig[i]*Math.sin(w)}return 2*Math.hypot(a,b)/n};
+const draw=()=>{
+ const c=$('chart'),W=c.clientWidth,H=c.clientHeight,s=+$('secs').value,lo=48,hi=180,x=b=>10+(b-lo)/(hi-lo)*(W-20),base=H-48;
+ const p=[];for(let b=lo;b<=hi;b+=.75)p.push([b,strength(b,s*HZ)]);
+ const y=v=>base-Math.min(1,v/.5)*(base-30);
+ const peak=Math.max(...p.filter(q=>Math.abs(q[0]-72)<4).map(q=>q[1])),rest=Math.max(...p.filter(q=>Math.abs(q[0]-72)>9).map(q=>q[1])),r=peak/rest,k=r>1.8?2:r>1.1?1:0;
+ const d=p.map(q=>x(q[0]).toFixed(1)+' '+y(q[1]).toFixed(1)).join('L');
+ c.innerHTML=`<path d="M${x(lo)} ${base}L${d}L${x(hi)} ${base}Z" fill="var(--hot)" opacity=".16"/><path d="M${d}" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/><path d="M0 ${base}H${W}" stroke="var(--line)" stroke-width="2"/>`
+ +(k?`<text x="${x(72)}" y="${y(peak)-10}" text-anchor="middle" style="fill:var(--ink);font-weight:600;font-size:18px">72</text>`:'')
+ +[60,90,120,150].map(b=>`<text x="${x(b)}" y="${base+21}" text-anchor="middle">${b}</text>`).join('')+`<text x="${W/2}" y="${H-6}" text-anchor="middle">${t.x}</text>`;
+ $('n').textContent=s;$('say').textContent=t.s[k];
+};
+$('secs').addEventListener('input',draw);
+
+const k=document.documentElement.lang,day=new Intl.DateTimeFormat(k+'-u-nu-latn',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),sec=new Intl.NumberFormat(k+'-u-nu-latn',{style:'unit',unit:'second',unitDisplay:'short'});
+$('rows').innerHTML=[[68,17,8,12,42],[74,16,21,40,35],[71,16,7,55,51],[82,15,18,20,28],[69,14,8,5,46]].map(([b,d,h,m,n])=>`<li><b>${b} ${t.bpm}</b>${day.format(new Date(2026,11,d,h,m))}<span>${sec.format(n)}</span></li>`).join('');
+
+// Each language is a page of its own. Remember the one the visitor picks.
+const pick=l=>{try{localStorage.setItem('trackheart-lang',l)}catch{}},menu=$('lang'),here=menu.value;
+menu.addEventListener('change',()=>{pick(menu.selectedOptions[0].lang);location.href=menu.value});
+addEventListener('pageshow',()=>{menu.value=here});
+document.addEventListener('click',e=>{const a=e.target.closest('.talk a');if(a)pick(a.lang)});
+// The card with the maker's introduction.
+const me=$('me');
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#me"]')){e.preventDefault();me.open=true;me.scrollIntoView({block:'center'})}else if(!me.contains(e.target))me.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')me.open=false});
+const ro=new ResizeObserver(draw);ro.observe($('chart'));
+
+// The app window's moving trace.
+const beat=p=>Math.exp(-(((p-.16)/.07)**2))+.36*Math.exp(-(((p-.46)/.09)**2));
+const trace=now=>{let d='';for(let i=0;i<=200;i++){const s=now-8+i*.04,p=((s*1.2)%1+1)%1,k=Math.floor(s*1.2),v=beat(p)*(.85+.2*Math.sin(k*2.3))+.09*Math.sin(s*9.7)+.07*Math.sin(s*17.3+1)+.12*Math.sin(s*1.9);d+=(i?'L':'M')+i*2+' '+(74-v*50).toFixed(1)}$('wave').setAttribute('d',d)};
+trace(100);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const run=ms=>{trace(100+ms/1000);requestAnimationFrame(run)};requestAnimationFrame(run)}
+}
+</script>
+</body>
+</html>
