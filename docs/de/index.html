@@ -117,17 +117,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor
 .talk a:hover,.talk [aria-current]{color:var(--hot)}
 .zero{font-size:clamp(88px,12vw,150px);font-weight:600;line-height:.85;color:var(--hot)}
 
-.versus{display:grid;gap:clamp(28px,4vw,52px)}
-.versus>div{display:grid;gap:20px}
-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:16px;line-height:1.4}
-th,table td{text-align:start;vertical-align:top;padding:14px 16px;font-weight:400}
-thead th{font-size:19px;font-weight:600}
-tbody th{font-weight:600;padding-inline-start:0}
-tbody tr{border-top:1px solid var(--line)}
-tr>:nth-child(2){background:light-dark(#fdeef0,#2b1217)}
-thead th:nth-child(2){color:var(--hot);border-radius:14px 14px 0 0}
-tbody tr:last-child td:nth-child(2){border-radius:0 0 14px 14px}
-td b{display:none}
+.versus{display:grid;gap:20px}
 
 .down{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
 .down>div{display:grid;gap:24px;align-content:start;justify-items:start}
@@ -159,10 +149,8 @@ footer svg{width:20px;height:20px;fill:currentColor;margin-inline-end:8px;flex:n
 .log li b{color:#fff;font-weight:600}.log li span{color:#a9a9a9}
 .tint{background:light-dark(#fdeef0,#230f13)}
 @media(max-width:820px){.log{justify-self:stretch;width:100%}.hero,.why,.pair,.down{grid-template-columns:minmax(0,1fr)}.pitch{padding-bottom:8px}.lab svg{height:240px}}
-@media(max-width:820px){table,tbody,tbody tr,tbody th{display:block}thead{display:none}tbody tr{padding-block:16px}tbody th{padding:0 0 8px;font-size:19px}
-table td{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:12px;padding:8px 12px}tbody tr:nth-child(n) td:nth-child(2){border-radius:10px}td b{display:block;font-weight:500;color:var(--soft)}td:nth-child(2) b{color:var(--hot)}}
 header nav{display:none}
-@media(min-width:961px){header nav{display:flex;gap:26px}}
+@media(min-width:900px){header nav{display:flex;gap:26px}}
 @media(max-width:460px){.win{width:100%;padding-inline:16px}dl div{grid-template-columns:minmax(0,1fr)}.rate{gap:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.ridge{opacity:.8}}
 </style>
@@ -178,7 +166,7 @@ header nav{display:none}
 <div class="red">
 <header>
 <a class="brand" href="#top" id="top"><svg viewBox="190 170 644 660" aria-hidden="true"><use href="#mark"/></svg>Trackheart</a>
-<nav><a href="#how">So funktioniert es</a><a href="#use">Puls messen</a><a href="#compare">Vergleich</a><a href="#get">Laden</a></nav>
+<nav><a href="#how">So funktioniert es</a><a href="#use">Puls messen</a><a href="#get">Laden</a></nav>
 <select id="lang" aria-label="Sprache"><option value="../" lang="en">English</option><option value="../ar/" lang="ar">العربية</option><option value="../fr/" lang="fr">Français</option><option value="../es/" lang="es">Español</option><option value="../de/" lang="de" selected>Deutsch</option><option value="../tr/" lang="tr">Türkçe</option></select>
 </header>
 <section class="band hero">
@@ -265,22 +253,8 @@ header nav{display:none}
 </section>
 
 <section class="band versus" id="compare">
-<div>
-<h2>Im Vergleich mit Uhr, Band und Brustgurt</h2>
-<p>In einem informellen Test von Omar Hamama zeigte Trackheart denselben Puls wie eine Apple Watch, ein WHOOP und ein Brustgurt. Eine Studie war das nicht. Die anderen messen auch über den Tag und in Bewegung, das kann Trackheart nicht.</p>
-</div>
-<table role="table">
-<thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col">Trackheart</th><th role="columnheader" scope="col">Apple Watch</th><th role="columnheader" scope="col">WHOOP</th><th role="columnheader" scope="col">Brustgurt</th></tr></thead>
-<tbody role="rowgroup">
-<tr role="row"><th role="rowheader" scope="row">Was es erfasst</th><td role="cell"><b aria-hidden="true">Trackheart</b><span>Das Anschwellen deiner Fingerspitze auf dem Trackpad</span></td><td role="cell"><b aria-hidden="true">Apple Watch</b><span>Den Blutfluss im Handgelenk, mit Licht</span></td><td role="cell"><b aria-hidden="true">WHOOP</b><span>Den Blutfluss unter dem Band, mit Licht</span></td><td role="cell"><b aria-hidden="true">Brustgurt</b><span>Das elektrische Signal deines Herzens</span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">Was du trägst</th><td role="cell"><b aria-hidden="true">Trackheart</b><span>Nichts</span></td><td role="cell"><b aria-hidden="true">Apple Watch</b><span>Eine Uhr</span></td><td role="cell"><b aria-hidden="true">WHOOP</b><span>Ein Band an Handgelenk oder Arm</span></td><td role="cell"><b aria-hidden="true">Brustgurt</b><span>Einen Gurt um die Brust</span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">Wann es misst</th><td role="cell"><b aria-hidden="true">Trackheart</b><span>Nur solange dein Finger auf dem Trackpad liegt</span></td><td role="cell"><b aria-hidden="true">Apple Watch</b><span>Über den Tag und beim Training</span></td><td role="cell"><b aria-hidden="true">WHOOP</b><span>Tag und Nacht</span></td><td role="cell"><b aria-hidden="true">Brustgurt</b><span>Solange du ihn trägst, meist beim Training</span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">Beim Sport</th><td role="cell"><b aria-hidden="true">Trackheart</b><span>Nein, du musst stillhalten</span></td><td role="cell"><b aria-hidden="true">Apple Watch</b><span>Ja</span></td><td role="cell"><b aria-hidden="true">WHOOP</b><span>Ja</span></td><td role="cell"><b aria-hidden="true">Brustgurt</b><span>Ja, dafür ist er gemacht</span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">Genauigkeit</th><td role="cell"><b aria-hidden="true">Trackheart</b><span>Gleicher Wert wie Apple Watch, WHOOP und ein Brustgurt in einem informellen Test</span></td><td role="cell"><b aria-hidden="true">Apple Watch</b><span>Bei manchen Übungen nah am Brustgurt, bei anderen weniger</span></td><td role="cell"><b aria-hidden="true">WHOOP</b><span>In Ruhe nah am Brustgurt, bei hartem Training weniger</span></td><td role="cell"><b aria-hidden="true">Brustgurt</b><span>Der Maßstab in den Studien unten</span></td></tr>
-<tr role="row"><th role="rowheader" scope="row">Was du bezahlst</th><td role="cell"><b aria-hidden="true">Trackheart</b><span>Nichts, bei nicht­kommerzieller Nutzung</span></td><td role="cell"><b aria-hidden="true">Apple Watch</b><span>Die Uhr, und sie braucht ein iPhone</span></td><td role="cell"><b aria-hidden="true">WHOOP</b><span>Eine Mitgliedschaft</span></td><td role="cell"><b aria-hidden="true">Brustgurt</b><span>Den Gurt</span></td></tr>
-</tbody>
-</table>
-<small class="note"><span>Trackheart steht in keiner Verbindung zu Apple, WHOOP oder Polar. Quellen, Stand Dezember 2026:</span> <a href="https://support.apple.com/en-us/120277">Apple</a>, <a href="https://www.whoop.com/us/en/thelocker/a-look-behind-the-data-how-whoop-measures-heart-rate/">WHOOP</a>, <a href="https://www.polar.com/us-en/sensors/h10-heart-rate-sensor">Polar</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/36803578/">Studie von 2022 zur Apple Watch Series 6</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/41516615/">Studie von 2025 zu WHOOP 4.0</a></small>
+<h2>Verglichen mit Apple Watch, WHOOP und Brustgurt</h2>
+<p>In einem informellen Test von Omar Hamama zeigte Trackheart denselben Puls wie alle drei. Eine Studie war das nicht, und anders als sie kann Trackheart nicht messen, während du dich bewegst.</p>
 </section>
 </main>
 

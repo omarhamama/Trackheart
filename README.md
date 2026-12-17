@@ -45,29 +45,10 @@ switch to any name. For private histories, use separate macOS accounts.
 Nothing leaves your Mac. The app does not use the network. History is in
 `~/Library/Application Support/Trackheart/history.json`, which only your account can read.
 
-## Compared with a watch, a band and a chest strap
+## Checked against Apple Watch, WHOOP and a chest strap
 
-In an informal check by Omar Hamama, Trackheart showed the same heart rate as an Apple Watch, a WHOOP and a
-chest strap. It wasn't a study. The others also measure through the day and while you move, which
-Trackheart can't do.
-
-| | Trackheart | Apple Watch | WHOOP | Chest strap monitor |
-|---|---|---|---|---|
-| **What it senses** | Your fingertip swelling on the trackpad | Blood flow in your wrist, using light | Blood flow under the band, using light | Your heart's electrical signal |
-| **What you wear** | Nothing | A watch | A band on your wrist or arm | A strap around your chest |
-| **When it measures** | Only while your finger rests on the trackpad | Through the day and in workouts | Day and night | While you have it on, usually for a workout |
-| **While you exercise** | No, you have to keep still | Yes | Yes | Yes, it's made for it |
-| **Accuracy** | Same value as Apple Watch, WHOOP and a chest strap in an informal check | Close to a chest strap in some exercises, less so in others [1] | Close to a chest strap at rest, less so in hard exercise [2] | The reference in both studies |
-| **What you pay for** | Nothing, for noncommercial use | The watch, and it needs an iPhone | A membership | The strap |
-
-Trackheart has no connection to Apple, WHOOP or Polar. Checked in December 2026 against the makers' own pages
-([Apple](https://support.apple.com/en-us/120277),
-[WHOOP](https://www.whoop.com/us/en/thelocker/a-look-behind-the-data-how-whoop-measures-heart-rate/),
-[Polar](https://www.polar.com/us-en/sensors/h10-heart-rate-sensor)) and two studies that used a Polar H10
-chest strap as the reference:
-
-1. [Apple Watch Series 6 during resistance exercises](https://pubmed.ncbi.nlm.nih.gov/36803578/), 2022, 29 people.
-2. [WHOOP 4.0 at rest and during exercise](https://pubmed.ncbi.nlm.nih.gov/41516615/), 2025, 28 people.
+In an informal check by Omar Hamama, Trackheart showed the same heart rate as all three. It wasn't a study,
+and unlike them, Trackheart can't measure while you move.
 
 ## Build it
 
