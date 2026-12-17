@@ -59,7 +59,7 @@ Needs Xcode.
 
 Translations are in `Resources`, one folder per language. The icon is `Design/Trackheart.icon`, which
 opens in Icon Composer. The installer window is in `Design/installer`. The product page is
-`docs/index.html`.
+`docs/index.html`, and everything in `docs` is what trackheart.github.io serves.
 
 ## How it works
 
