@@ -1,0 +1,85 @@
+# Trackheart
+
+Reads your pulse from one fingertip resting on a Force Touch trackpad.
+
+Each heartbeat swells the fingertip slightly, which changes how much of it touches the trackpad.
+Trackheart measures that contact area about 125 times a second and looks for a rhythm in it.
+
+For curiosity, not for medical use.
+
+Created by Omar Hamama.
+
+## Install
+
+1. Download `Trackheart.dmg` from [Releases](../../releases), open it, and drag Trackheart to
+   Applications.
+2. Open it. Apple has not notarized the app, so macOS will block it the first time. Go to
+   System Settings > Privacy & Security and click Open Anyway.
+
+Needs macOS 15 and a Force Touch trackpad (MacBooks since 2015, Magic Trackpad 2 and later). It has
+been tested on an M1 Max MacBook Pro.
+
+## Use it
+
+Rest one fingertip on the trackpad as lightly as you can while it still touches, let your hand go
+loose, and keep still. A reading takes 20 to 40 seconds, and moving starts it over.
+
+The app follows your Mac's language: English, Arabic, French, Spanish, German or Turkish. To pick one
+just for Trackheart, go to System Settings > General > Language & Region > Applications.
+
+Nothing leaves your Mac. The app does not use the network, and saves nothing unless you start it with
+`--record`.
+
+## Build it
+
+Needs Xcode.
+
+```bash
+./build.sh && open build/Trackheart.app
+```
+
+```bash
+./build.sh --dmg
+```
+
+Translations are in `Resources`, one folder per language.
+
+## How it works
+
+1. **Read.** `Sources/CMultitouch` gets force, contact area and position from Apple's private
+   MultitouchSupport framework. No permission prompt is needed, but the framework is undocumented:
+   a macOS update could break it, and the App Store would not accept it.
+2. **Pick the signal.** Contact area, not force. The force reading sticks until it has changed by
+   about a gram, which hides the pulse and makes breathing look like one.
+3. **Add up the beats.** Each beat is smaller than the sensor's jitter, so no single one can be seen.
+   The spectrum of the last 40 seconds gathers them: a pulse shows up at the heart rate and at two
+   and three times that rate.
+4. **Decide.** Show a number only when it stands above what noise alone can do, and estimates agree
+   for 3 seconds. Otherwise say so. In simulation, noise alone showed a number in 0 to 1.5% of
+   one-minute sessions.
+
+So far this has been tried on one person's finger. Across a 9-minute recording, most of it not used
+for tuning, every number it showed stayed within a range of 10 BPM. There was no reference heart rate
+to compare to.
+
+## Recordings
+
+```bash
+open -n build/Trackheart.app --args --record "$PWD/recordings/session.csv"
+```
+
+```bash
+open -n build/Trackheart.app --args --replay "$PWD/recordings/session.csv"
+```
+
+`--record` saves everything the trackpad senses while the app is open, including where you touch.
+The file stays on this Mac, and git ignores the folder. An existing file is overwritten.
+
+## Tests
+
+```bash
+swift test -c release
+```
+
+The tests use a simulated finger (`Tests/PulseKitTests/SimulatedFinger.swift`) whose noise is matched
+to a recording of a real one. Passing tests show the math works, not that it works on your finger.
