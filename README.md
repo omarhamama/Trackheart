@@ -97,3 +97,7 @@ swift test -c release
 
 The tests use a simulated finger (`Tests/PulseKitTests/SimulatedFinger.swift`) whose noise is matched
 to a recording of a real one. Passing tests show the math works, not that it works on your finger.
+
+## License
+
+[MIT](LICENSE)
