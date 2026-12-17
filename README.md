@@ -19,7 +19,8 @@ Created by Omar Hamama, OmarHamamax@gmail.com. Website: https://trackheart.githu
    System Settings > Privacy & Security and click Open Anyway.
 
 Needs macOS 15 and a Force Touch trackpad: the built-in one on a MacBook Air or MacBook Pro, or a
-Magic Trackpad 2 or later. It has been tested on one Mac, an M1 Max MacBook Pro.
+Magic Trackpad 2 or later. A MacBook Neo needs a Magic Trackpad, because its own trackpad can't
+sense pressure. It has been tested on one Mac, an M1 Max MacBook Pro.
 
 ## Use it
 
