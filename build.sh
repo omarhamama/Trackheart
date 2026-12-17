@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-version=0.1.0
+version=0.2.0
 flags=(-c release --product Trackheart --arch arm64 --arch x86_64)
 swift build $flags
 
@@ -15,6 +15,11 @@ cp "$(swift build $flags --show-bin-path)/Trackheart" "$app/Contents/MacOS/Track
 # Debug information would carry this Mac's folder names into the finished app.
 strip -S -x "$app/Contents/MacOS/Trackheart"
 cp -R Resources/*.lproj "$app/Contents/Resources/"
+# Writes both the layered icon (Assets.car) and the flat one for older macOS (Trackheart.icns).
+# actool needs full paths.
+xcrun actool "$PWD/Design/Trackheart.icon" --compile "$PWD/$app/Contents/Resources" --app-icon Trackheart \
+    --platform macosx --minimum-deployment-target 15.0 \
+    --output-partial-info-plist "$(mktemp)" > /dev/null
 cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -22,6 +27,8 @@ cat > "$app/Contents/Info.plist" <<PLIST
 <dict>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
     <key>CFBundleExecutable</key><string>Trackheart</string>
+    <key>CFBundleIconFile</key><string>Trackheart</string>
+    <key>CFBundleIconName</key><string>Trackheart</string>
     <key>CFBundleIdentifier</key><string>local.trackheart</string>
     <key>CFBundleName</key><string>Trackheart</string>
     <key>CFBundlePackageType</key><string>APPL</string>

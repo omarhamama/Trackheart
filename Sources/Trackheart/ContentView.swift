@@ -3,6 +3,7 @@ import SwiftUI
 
 struct ContentView: View {
     let model: HeartModel
+    @State private var isShowingHistory = false
 
     var body: some View {
         Group {
@@ -20,6 +21,14 @@ struct ContentView: View {
             }
         }
         .frame(minWidth: 560, minHeight: 440)
+        .toolbar {
+            Button("History", systemImage: "clock.arrow.circlepath") { isShowingHistory = true }
+                .help("History")
+        }
+        .sheet(isPresented: $isShowingHistory) {
+            HistoryView(history: model.history).appLanguage()
+        }
+        .historyAlert(model.history, isEnabled: !isShowingHistory)
     }
 }
 

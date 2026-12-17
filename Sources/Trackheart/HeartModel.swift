@@ -9,6 +9,7 @@ final class HeartModel {
     struct Options {
         var replay: URL?
         var record: URL?
+        var history: URL?
 
         init(arguments: [String] = CommandLine.arguments) {
             func url(after flag: String) -> URL? {
@@ -17,6 +18,7 @@ final class HeartModel {
             }
             replay = url(after: "--replay")
             record = url(after: "--record")
+            history = url(after: "--history")
         }
     }
 
@@ -31,16 +33,19 @@ final class HeartModel {
     private(set) var beatCount = 0
     private(set) var failure: String?
     let isReplay: Bool
+    let history: HistoryStore
 
     /// Read by the waveform on every display refresh, so it is deliberately not observed: changes
     /// here arrive 125 times a second.
     @ObservationIgnored private(set) var session = PulseSession()
     @ObservationIgnored private var nextBeat = 0.0
+    @ObservationIgnored private var collector = ReadingCollector()
     private let options: Options
 
     init(options: Options = Options()) {
         self.options = options
         isReplay = options.replay != nil
+        history = HistoryStore(url: options.history ?? HistoryStore.defaultURL)
     }
 
     var isLocked: Bool {
@@ -79,9 +84,21 @@ final class HeartModel {
         }
     }
 
+    /// Saves a reading that is still going when the app quits.
+    func finishReading() {
+        save(collector.finish())
+    }
+
+    private func save(_ reading: Reading?) {
+        // A replay is not the user's pulse now, so it stays out of their own history.
+        guard let reading, !isReplay || options.history != nil else { return }
+        history.add(reading)
+    }
+
     private func handle(_ frame: TouchFrame) {
         session.ingest(frame)
         status = session.status
+        save(collector.update(session.status, at: frame.time))
         force = session.contact.map { Int($0.force) }
         extraFingers = session.contactCount > 1
         if case .locked(let bpm) = session.status {

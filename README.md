@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" width="128" alt="">
+
 # Trackheart
 
 Reads your pulse from one fingertip resting on a Force Touch trackpad.
@@ -16,8 +18,8 @@ Created by Omar Hamama.
 2. Open it. Apple has not notarized the app, so macOS will block it the first time. Go to
    System Settings > Privacy & Security and click Open Anyway.
 
-Needs macOS 15 and a Force Touch trackpad (MacBooks since 2015, Magic Trackpad 2 and later). It has
-been tested on an M1 Max MacBook Pro.
+Needs macOS 15 and a Force Touch trackpad: the built-in one on a MacBook Air or MacBook Pro, or a
+Magic Trackpad 2 or later. It has been tested on one Mac, an M1 Max MacBook Pro.
 
 ## Use it
 
@@ -27,8 +29,12 @@ loose, and keep still. A reading takes 20 to 40 seconds, and moving starts it ov
 The app follows your Mac's language: English, Arabic, French, Spanish, German or Turkish. To pick one
 just for Trackheart, go to System Settings > General > Language & Region > Applications.
 
-Nothing leaves your Mac. The app does not use the network, and saves nothing unless you start it with
-`--record`.
+The History button, at the top right, keeps your readings if you turn on saving. Each touch that gets
+a number becomes one reading: its date, average heart rate and length. Export writes them all to a CSV
+file for Numbers or Excel.
+
+Nothing leaves your Mac. The app does not use the network. History is in
+`~/Library/Application Support/Trackheart/history.json`, which only your account can read.
 
 ## Build it
 
@@ -42,7 +48,8 @@ Needs Xcode.
 ./build.sh --dmg
 ```
 
-Translations are in `Resources`, one folder per language.
+Translations are in `Resources`, one folder per language. The icon is `Design/Trackheart.icon`, which
+opens in Icon Composer. The product page is `docs/index.html`.
 
 ## How it works
 
@@ -74,6 +81,8 @@ open -n build/Trackheart.app --args --replay "$PWD/recordings/session.csv"
 
 `--record` saves everything the trackpad senses while the app is open, including where you touch.
 The file stays on this Mac, and git ignores the folder. An existing file is overwritten.
+
+A replay stays out of your own history. Add `--history <file>` to save its readings to a separate file.
 
 ## Tests
 

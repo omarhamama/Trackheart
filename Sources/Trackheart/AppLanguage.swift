@@ -10,6 +10,13 @@ extension Locale {
     }()
 }
 
+extension View {
+    /// Sets the app's digits and direction. Sheets do not inherit them, so each one needs this too.
+    func appLanguage() -> some View {
+        environment(\.locale, .app).environment(\.layoutDirection, .app)
+    }
+}
+
 extension LayoutDirection {
     /// The direction of the language the app is showing. macOS does not flip the layout by itself when
     /// only this app, and not the whole system, is set to Arabic.
