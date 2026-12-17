@@ -24,6 +24,7 @@ struct ContentView: View {
         .frame(minWidth: 560, minHeight: 440)
         .toolbar {
             PersonMenu(model: model, dialog: $personDialog)
+            SoundButton(model: model)
             Button("History", systemImage: "clock.arrow.circlepath") { isShowingHistory = true }
                 .help("History")
         }
@@ -32,6 +33,18 @@ struct ContentView: View {
         }
         .personDialogs($personDialog, model: model)
         .historyAlert(model.history, isEnabled: !isShowingHistory)
+    }
+}
+
+private struct SoundButton: View {
+    let model: HeartModel
+
+    var body: some View {
+        let title: LocalizedStringKey = model.isSoundOn ? "Turn Sound Off" : "Turn Sound On"
+        Button(title, systemImage: model.isSoundOn ? "speaker.wave.2" : "speaker.slash") {
+            model.isSoundOn.toggle()
+        }
+        .help(title)
     }
 }
 
@@ -149,8 +162,7 @@ private struct FooterView: View {
             Text(isReplay ? "Playing back a recording, not your live pulse" : "For curiosity, not for medical use")
                 .foregroundStyle(isReplay ? AnyShapeStyle(.orange) : AnyShapeStyle(.tertiary))
             Spacer()
-            Text("Created by Omar Hamama")
-                .foregroundStyle(.tertiary)
+            AuthorButton()
         }
         .font(.footnote)
         .lineLimit(1)

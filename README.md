@@ -9,7 +9,7 @@ Trackheart measures that contact area about 125 times a second and looks for a r
 
 For curiosity, not for medical use.
 
-Created by Omar Hamama. Website: https://trackheart.github.io
+Created by Omar Hamama, OmarHamamax@gmail.com. Website: https://trackheart.github.io
 
 ## Install
 
@@ -29,7 +29,11 @@ loose, and keep still. A reading takes 20 to 40 seconds, and moving starts it ov
 The app follows your Mac's language: English, Arabic, French, Spanish, German or Turkish. To pick one
 just for Trackheart, go to System Settings > General > Language & Region > Applications.
 
-The History button, at the top right, keeps your readings if you turn on saving. Each touch that gets
+Once it has your heart rate, each beat plays a soft chord over a low double thump. The sound keeps the
+measured rate, not the exact moment of each beat, which the signal is too faint to show. The speaker
+button at the top right turns it off.
+
+The History button, next to it, keeps your readings if you turn on saving. Each touch that gets
 a number becomes one reading: its date, average heart rate and length. Export writes them to a CSV file
 for Numbers or Excel.
 
@@ -54,7 +58,8 @@ Needs Xcode.
 ```
 
 Translations are in `Resources`, one folder per language. The icon is `Design/Trackheart.icon`, which
-opens in Icon Composer. The product page is `docs/index.html`.
+opens in Icon Composer. The installer window is in `Design/installer`. The product page is
+`docs/index.html`.
 
 ## How it works
 
@@ -102,4 +107,4 @@ to a recording of a real one. Passing tests show the math works, not that it wor
 
 Free to use, change and share for noncommercial purposes, under the
 [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use needs separate permission from
-Omar Hamama.
+Omar Hamama: OmarHamamax@gmail.com

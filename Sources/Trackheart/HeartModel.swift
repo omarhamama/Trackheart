@@ -31,6 +31,14 @@ final class HeartModel {
     /// Goes up by one at the measured heart rate, to drive the heart animation. It keeps the rate,
     /// not the moment of each beat, which the signal is too faint to show.
     private(set) var beatCount = 0
+    /// Whether each of those beats makes a sound.
+    var isSoundOn = UserDefaults.standard.object(forKey: "heartbeatSound") == nil
+        || UserDefaults.standard.bool(forKey: "heartbeatSound") {
+        didSet {
+            UserDefaults.standard.set(isSoundOn, forKey: "heartbeatSound")
+            if !isSoundOn { player.stop() }
+        }
+    }
     private(set) var failure: String?
     let isReplay: Bool
     let history: HistoryStore
@@ -41,6 +49,7 @@ final class HeartModel {
     @ObservationIgnored private var nextBeat = 0.0
     @ObservationIgnored private var collector = ReadingCollector()
     private let options: Options
+    private let player = HeartbeatPlayer()
 
     init(options: Options = Options()) {
         self.options = options
@@ -53,6 +62,7 @@ final class HeartModel {
     }
 
     func run() async {
+        player.prepare()
         do {
             let recorder = try options.record.map(Recorder.init)
             let frames: AsyncStream<TouchFrame>
@@ -132,7 +142,10 @@ final class HeartModel {
             lastRate = Int(bpm.rounded())
             if frame.time >= nextBeat {
                 beatCount += 1
-                nextBeat = max(nextBeat + 60 / bpm, frame.time)
+                if isSoundOn { player.playBeat() }
+                // Keep to the rhythm of the last beat, or start a new one after a break.
+                let isLate = frame.time > nextBeat + 60 / bpm
+                nextBeat = (isLate ? frame.time : nextBeat) + 60 / bpm
             }
         }
     }
