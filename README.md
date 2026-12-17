@@ -47,8 +47,9 @@ Nothing leaves your Mac. The app does not use the network. History is in
 
 ## Compared with a watch, a band and a chest strap
 
-The other three are better at measuring your heart rate. Trackheart's advantage is that you may already
-own all it needs. To train by heart rate or follow it every day, choose one of them.
+In an informal check by Omar Hamama, Trackheart showed the same heart rate as an Apple Watch, a WHOOP and a
+heart rate monitor. It wasn't a study. The others also measure through the day and while you move, which
+Trackheart can't do.
 
 | | Trackheart | Apple Watch | WHOOP | Chest strap monitor |
 |---|---|---|---|---|
@@ -56,7 +57,7 @@ own all it needs. To train by heart rate or follow it every day, choose one of t
 | **What you wear** | Nothing | A watch | A band on your wrist or arm | A strap around your chest |
 | **When it measures** | Only while your finger rests on the trackpad | Through the day and in workouts | Day and night | While you have it on, usually for a workout |
 | **While you exercise** | No, you have to keep still | Yes | Yes | Yes, it's made for it |
-| **Accuracy** | Not yet compared with a monitor | Close to a chest strap in some exercises, less so in others [1] | Close to a chest strap at rest, less so in hard exercise [2] | The reference in both studies |
+| **Accuracy** | Same value as Apple Watch, WHOOP and a monitor in an informal check | Close to a chest strap in some exercises, less so in others [1] | Close to a chest strap at rest, less so in hard exercise [2] | The reference in both studies |
 | **What you pay for** | Nothing, for noncommercial use | The watch, and it needs an iPhone | A membership | The strap |
 
 Trackheart has no connection to Apple, WHOOP or Polar. Checked in December 2026 against the makers' own pages
@@ -101,8 +102,8 @@ The website has one page per language. Edit `Design/site/page.html` or `language
    one-minute sessions.
 
 So far this has been tried on one person's finger. Across a 9-minute recording, most of it not used
-for tuning, every number it showed stayed within a range of 10 BPM. There was no reference heart rate
-to compare to.
+for tuning, every number it showed stayed within a range of 10 BPM. That recording had no
+reference heart rate to compare to. The informal check above was separate.
 
 ## Recordings
 
