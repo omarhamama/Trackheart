@@ -14,6 +14,8 @@ final class HeartbeatPlayer {
         // A Mac with no sound output reports a rate of 0.
         guard engine.outputNode.outputFormat(forBus: 0).sampleRate > 0 else { return }
         if !engine.isRunning {
+            // Players still count as playing after their engine stops, and would then stay silent.
+            for player in players { player.stop() }
             do { try engine.start() } catch { return }
         }
         let player = players[beat % players.count]

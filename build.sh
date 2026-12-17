@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-version=0.4.0
+version=0.4.1
 flags=(-c release --product Trackheart --arch arm64 --arch x86_64)
 swift build $flags
 
