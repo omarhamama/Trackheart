@@ -9,7 +9,7 @@ Trackheart measures that contact area about 125 times a second and looks for a r
 
 For curiosity, not for medical use.
 
-Created by Omar Hamama.
+Created by Omar Hamama. Website: https://trackheart.github.io
 
 ## Install
 
