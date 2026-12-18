@@ -52,7 +52,10 @@ public enum PulseEstimator {
             // At half the true rate the pulse lands on the second place and leaves the first empty.
             // A real heart rate is itself the strongest part, or close to it.
             guard parts[0] >= 0.5 * parts[1] else { return 1.0 }
-            return parts.reduce(0, +) / Double(overtones)
+            // For the same reason the overtones may only add to a rate that is there itself. The
+            // trackpad's own area reading ticks about 250 times a minute, and counted in full that
+            // tick passes for the third overtone of a pulse of 83, or the second of one of 125.
+            return parts.map { min($0, 2 * parts[0]) }.reduce(0, +) / Double(overtones)
         }
         // Skip the ends of the range: a peak there may just be the slope of something outside it.
         guard let best = scores.indices.dropFirst().dropLast().max(by: { scores[$0] < scores[$1] })

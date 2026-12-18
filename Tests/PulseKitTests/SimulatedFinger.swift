@@ -38,6 +38,9 @@ struct SimulatedFinger {
     /// The reported force holds still until the real force has moved this far from it.
     var forceStick = 0.6
     var areaNoise = 0.010
+    /// Height of the trackpad's own regular tick in the area reading, about 250 a minute. The real
+    /// recordings show it at up to about 0.003.
+    var areaTick = 0.0
     var seconds = 60.0
     var seed: UInt64 = 1
 
@@ -67,6 +70,7 @@ struct SimulatedFinger {
             reported += max(0, abs(force - reported) - forceStick) * (force > reported ? 1 : -1)
             // Contact area follows the true force, with noise of its own.
             let area = 1.8 + 0.0038 * (force - restingForce) + areaNoise * rng.gaussian()
+                + areaTick * sin(2 * .pi * 250 / 60 * t)
             frames.append(TouchFrame(time: start + t, contacts: [
                 TouchContact(id: 1, force: max(0, reported.rounded()), area: (area * 256).rounded() / 256,
                              x: 78 + 0.005 * rng.gaussian(), y: 48 + 0.005 * rng.gaussian()),

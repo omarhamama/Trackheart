@@ -38,6 +38,20 @@ private func readings(from finger: SimulatedFinger) -> [Double] {
         #expect(readings(from: finger).isEmpty)
     }
 
+    /// The trackpad's area reading ticks about 250 times a minute by itself. That is three times 83
+    /// and twice 125, and earlier versions showed those rates for it.
+    @Test(arguments: 1...8)
+    func doesNotMistakeTheTrackpadsTickForAPulse(seed: UInt64) {
+        #expect(readings(from: SimulatedFinger(bpm: nil, areaTick: 0.003, seed: seed)).isEmpty)
+    }
+
+    @Test(arguments: [72.0, 112], 1...4)
+    func findsTheRateOverTheTrackpadsTick(bpm: Double, seed: UInt64) {
+        let shown = readings(from: SimulatedFinger(bpm: bpm, pulse: 2.5, areaTick: 0.003, seed: seed))
+        #expect(!shown.isEmpty)
+        #expect(shown.allSatisfy { abs($0 - bpm) < 6 })
+    }
+
     @Test func staysSilentUnderADeadWeight() {
         var session = PulseSession()
         for i in 0..<6000 {
